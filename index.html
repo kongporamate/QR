@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kong QR — Dark QR Code Maker &amp; Scanner</title>
+    <meta
+      name="description"
+      content="Create customized dark-theme QR codes for links, text, and WiFi with gradients, dot styles, and logos, or scan QR codes instantly with camera or image upload."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0c12'/%3E%3Crect x='5' y='5' width='9' height='9' rx='2' fill='none' stroke='%233b82f6' stroke-width='2.5'/%3E%3Crect x='8' y='8' width='3' height='3' fill='%233b82f6'/%3E%3Crect x='18' y='5' width='9' height='9' rx='2' fill='none' stroke='%2322d3ee' stroke-width='2.5'/%3E%3Crect x='21' y='8' width='3' height='3' fill='%2322d3ee'/%3E%3Crect x='5' y='18' width='9' height='9' rx='2' fill='none' stroke='%233b82f6' stroke-width='2.5'/%3E%3Crect x='8' y='21' width='3' height='3' fill='%233b82f6'/%3E%3Crect x='18' y='18' width='4' height='4' rx='1' fill='%2322d3ee'/%3E%3Crect x='23' y='23' width='4' height='4' rx='1' fill='%233b82f6'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <h1 class="sr-only">Kong QR Code Maker and Scanner</h1>
+
+      <!-- Top Mode Switcher -->
+      <nav class="top-switcher" aria-label="Workspace mode">
+        <div class="pill-switcher" role="tablist">
+          <button
+            id="tab-create"
+            class="switcher-btn is-active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-create"
+          >
+            Create QR Code
+          </button>
+          <button
+            id="tab-scan"
+            class="switcher-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-scan"
+          >
+            Scan QR Code
+          </button>
+        </div>
+      </nav>
+
+      <!-- Main Card -->
+      <section class="workspace-card" aria-live="polite">
+        <!-- CREATE PANEL -->
+        <div
+          id="panel-create"
+          class="workspace-grid"
+          role="tabpanel"
+          aria-labelledby="tab-create"
+        >
+          <!-- Left Controls Column -->
+          <div class="controls-column">
+            <!-- Content Type Bar -->
+            <div class="segment-bar" role="tablist" aria-label="QR content type">
+              <button
+                id="mode-link"
+                class="segment-btn is-active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+              >
+                Link / Text
+              </button>
+              <button
+                id="mode-wifi"
+                class="segment-btn"
+                type="button"
+                role="tab"
+                aria-selected="false"
+              >
+                WiFi
+              </button>
+            </div>
+
+            <!-- Link / Text Input -->
+            <div id="input-group-link" class="control-section">
+              <label class="field-label" for="qr-text-input">Link or Text</label>
+              <input
+                id="qr-text-input"
+                class="text-input"
+                type="text"
+                value="https://kong-qr.app/"
+                placeholder="https://example.com or any text..."
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </div>
+
+            <!-- WiFi Inputs -->
+            <div id="input-group-wifi" class="control-section is-hidden">
+              <div class="wifi-grid">
+                <div class="wifi-field">
+                  <label class="field-label" for="wifi-ssid">Network Name (SSID)</label>
+                  <input
+                    id="wifi-ssid"
+                    class="text-input"
+                    type="text"
+                    placeholder="MyWiFiNetwork"
+                    autocomplete="off"
+                  />
+                </div>
+                <div class="wifi-field">
+                  <label class="field-label" for="wifi-password">Password</label>
+                  <div class="password-wrap">
+                    <input
+                      id="wifi-password"
+                      class="text-input"
+                      type="password"
+                      placeholder="Network password"
+                      autocomplete="off"
+                    />
+                    <button
+                      id="wifi-toggle-pass"
+                      class="icon-ghost-btn"
+                      type="button"
+                      aria-label="Toggle password visibility"
+                      title="Show or hide password"
+                    >
+                      Show
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="wifi-meta-row">
+                <div class="wifi-security" role="group" aria-label="WiFi security type">
+                  <button type="button" class="mini-pill is-active" data-security="WPA">
+                    WPA/WPA2
+                  </button>
+                  <button type="button" class="mini-pill" data-security="WEP">
+                    WEP
+                  </button>
+                  <button type="button" class="mini-pill" data-security="nopass">
+                    None
+                  </button>
+                </div>
+                <label class="hidden-net-toggle">
+                  <input id="wifi-hidden" type="checkbox" />
+                  <span>Hidden network</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Color Presets -->
+            <div class="control-section">
+              <span class="field-label">Color Presets</span>
+              <div class="preset-grid" role="group" aria-label="Color presets">
+                <button
+                  id="preset-sky"
+                  class="preset-card is-active"
+                  type="button"
+                  data-preset="sky"
+                  aria-pressed="true"
+                >
+                  <span class="preset-swatch swatch-sky" aria-hidden="true"></span>
+                  <span class="preset-name">Sky</span>
+                </button>
+                <button
+                  id="preset-neon"
+                  class="preset-card"
+                  type="button"
+                  data-preset="neon"
+                  aria-pressed="false"
+                >
+                  <span class="preset-swatch swatch-neon" aria-hidden="true"></span>
+                  <span class="preset-name">Neon</span>
+                </button>
+                <button
+                  id="preset-ocean"
+                  class="preset-card"
+                  type="button"
+                  data-preset="ocean"
+                  aria-pressed="false"
+                >
+                  <span class="preset-swatch swatch-ocean" aria-hidden="true"></span>
+                  <span class="preset-name">Ocean</span>
+                </button>
+                <button
+                  id="preset-classic"
+                  class="preset-card"
+                  type="button"
+                  data-preset="classic"
+                  aria-pressed="false"
+                >
+                  <span class="preset-swatch swatch-classic" aria-hidden="true"></span>
+                  <span class="preset-name">Classic</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Dot Style -->
+            <div class="control-section">
+              <span class="field-label">Dot Style</span>
+              <div class="dot-style-row" role="group" aria-label="QR dot style">
+                <button
+                  id="style-square"
+                  class="dot-pill is-active"
+                  type="button"
+                  data-dot-style="square"
+                  aria-pressed="true"
+                >
+                  Square
+                </button>
+                <button
+                  id="style-rounded"
+                  class="dot-pill"
+                  type="button"
+                  data-dot-style="rounded"
+                  aria-pressed="false"
+                >
+                  Rounded
+                </button>
+                <button
+                  id="style-dots"
+                  class="dot-pill"
+                  type="button"
+                  data-dot-style="dots"
+                  aria-pressed="false"
+                >
+                  Dots
+                </button>
+                <button
+                  id="style-classy"
+                  class="dot-pill"
+                  type="button"
+                  data-dot-style="classy"
+                  aria-pressed="false"
+                >
+                  Classy
+                </button>
+                <button
+                  id="style-extra-rounded"
+                  class="dot-pill"
+                  type="button"
+                  data-dot-style="extra-rounded"
+                  aria-pressed="false"
+                >
+                  Extra Rounded
+                </button>
+              </div>
+            </div>
+
+            <!-- Custom Color Pickers -->
+            <div class="color-picker-row">
+              <label class="color-chip" for="color-primary">
+                <input id="color-primary" type="color" value="#3b82f6" />
+                <span id="swatch-primary" class="color-circle" style="background-color: #3b82f6"></span>
+                <span>Primary</span>
+              </label>
+
+              <label class="color-chip" for="color-gradient">
+                <input id="color-gradient" type="color" value="#22d3ee" />
+                <span id="swatch-gradient" class="color-circle" style="background-color: #22d3ee"></span>
+                <span>Gradient</span>
+              </label>
+
+              <label class="color-chip" for="color-background">
+                <input id="color-background" type="color" value="#0a0c12" />
+                <span id="swatch-background" class="color-circle" style="background-color: #0a0c12"></span>
+                <span>Background</span>
+              </label>
+            </div>
+
+            <!-- Logo Action -->
+            <div class="logo-row">
+              <input id="logo-file-input" type="file" accept="image/*" hidden />
+              <button id="btn-add-logo" class="outline-pill-btn" type="button">
+                Add Logo
+              </button>
+              <div id="logo-badge" class="logo-badge is-hidden">
+                <img id="logo-thumb" class="logo-thumb" alt="Uploaded logo preview" />
+                <span id="logo-name" class="logo-name">logo.png</span>
+                <button
+                  id="btn-remove-logo"
+                  class="logo-remove-btn"
+                  type="button"
+                  aria-label="Remove logo"
+                  title="Remove logo"
+                >
+                  &times;
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Preview Column -->
+          <div class="preview-column">
+            <div class="preview-stage-wrap">
+              <div class="preview-ambient-glow" aria-hidden="true"></div>
+              <div class="preview-frame">
+                <div id="qr-preview-canvas" class="qr-stage" aria-label="Generated QR code preview"></div>
+                <div class="preview-footer">
+                  <span class="preview-brand">KONG-QR &middot; QR CODE</span>
+                  <span id="preview-type-tag" class="preview-tag">LINK</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="export-actions">
+              <button id="btn-download-png" class="primary-pill-btn" type="button">
+                PNG
+              </button>
+              <button id="btn-download-svg" class="secondary-pill-btn" type="button">
+                SVG
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCAN PANEL -->
+        <div
+          id="panel-scan"
+          class="workspace-grid is-hidden"
+          role="tabpanel"
+          aria-labelledby="tab-scan"
+        >
+          <!-- Left Scanner Column -->
+          <div class="controls-column">
+            <div class="segment-bar" role="tablist" aria-label="Scanner input source">
+              <button
+                id="scan-mode-camera"
+                class="segment-btn is-active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+              >
+                Camera
+              </button>
+              <button
+                id="scan-mode-upload"
+                class="segment-btn"
+                type="button"
+                role="tab"
+                aria-selected="false"
+              >
+                Upload Image
+              </button>
+            </div>
+
+            <!-- Camera View -->
+            <div id="scanner-camera-pane" class="scanner-pane">
+              <div class="camera-viewport">
+                <video id="camera-video" class="camera-video is-hidden" playsinline muted></video>
+                <canvas id="camera-overlay" class="camera-overlay is-hidden"></canvas>
+
+                <div id="camera-placeholder" class="camera-placeholder">
+                  <div class="camera-icon-ring" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                      <circle cx="12" cy="13" r="4" />
+                    </svg>
+                  </div>
+                  <p id="camera-status-text" class="camera-status-text">
+                    Point your camera at any QR code to scan live
+                  </p>
+                </div>
+
+                <div id="scan-reticle" class="scan-reticle is-hidden" aria-hidden="true">
+                  <span class="reticle-corner tl"></span>
+                  <span class="reticle-corner tr"></span>
+                  <span class="reticle-corner bl"></span>
+                  <span class="reticle-corner br"></span>
+                  <span class="scan-laser"></span>
+                </div>
+              </div>
+
+              <div class="scanner-controls">
+                <button id="btn-toggle-camera" class="primary-pill-btn" type="button">
+                  Start Camera
+                </button>
+                <button
+                  id="btn-switch-camera"
+                  class="secondary-pill-btn is-hidden"
+                  type="button"
+                >
+                  Flip Camera
+                </button>
+              </div>
+            </div>
+
+            <!-- Upload Image View -->
+            <div id="scanner-upload-pane" class="scanner-pane is-hidden">
+              <input id="scan-file-input" type="file" accept="image/*" hidden />
+              <div
+                id="scan-dropzone"
+                class="upload-dropzone"
+                role="button"
+                tabindex="0"
+                aria-label="Upload or drop a QR code image"
+              >
+                <div id="upload-empty-state" class="upload-empty-state">
+                  <div class="camera-icon-ring" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="17 8 12 3 7 8" />
+                      <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                  </div>
+                  <p class="dropzone-title">Drop a QR image here or click to browse</p>
+                  <p class="dropzone-sub">PNG, JPG, WebP, SVG &middot; or paste with Ctrl+V</p>
+                </div>
+                <canvas id="upload-preview-canvas" class="upload-preview-canvas is-hidden"></canvas>
+              </div>
+
+              <div class="scanner-controls">
+                <button id="btn-browse-image" class="primary-pill-btn" type="button">
+                  Choose Image
+                </button>
+                <button
+                  id="btn-clear-upload"
+                  class="secondary-pill-btn is-hidden"
+                  type="button"
+                >
+                  Clear Image
+                </button>
+              </div>
+            </div>
+
+            <p id="scan-feedback" class="scan-feedback" role="status"></p>
+          </div>
+
+          <!-- Right Decoded Result Column -->
+          <div class="preview-column">
+            <div class="preview-stage-wrap">
+              <div class="preview-ambient-glow scanner-glow" aria-hidden="true"></div>
+              <div class="preview-frame result-frame">
+                <div class="result-stage">
+                  <div id="result-empty" class="result-empty">
+                    <div class="result-qr-glyph" aria-hidden="true">
+                      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                        <path d="M14 14h3v3h-3z" />
+                        <path d="M17 17h4v4h-4z" />
+                        <path d="M14 20h1" />
+                        <path d="M20 14h1" />
+                      </svg>
+                    </div>
+                    <p class="result-empty-title">Waiting for QR code</p>
+                    <p class="result-empty-sub">Decoded content will appear here immediately</p>
+                  </div>
+
+                  <div id="result-content" class="result-content is-hidden">
+                    <div id="result-structured" class="result-structured"></div>
+                  </div>
+                </div>
+
+                <div class="preview-footer">
+                  <span class="preview-brand">KONG-QR &middot; SCANNER</span>
+                  <span id="scan-type-tag" class="preview-tag">READY</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="export-actions">
+              <button id="btn-copy-result" class="primary-pill-btn" type="button" disabled>
+                Copy
+              </button>
+              <a
+                id="btn-open-result"
+                class="secondary-pill-btn is-hidden"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Link
+              </a>
+              <button id="btn-clear-result" class="secondary-pill-btn" type="button" disabled>
+                Clear
+              </button>
+            </div>
+
+            <div id="scan-history-wrap" class="scan-history is-hidden">
+              <span class="history-label">Recent Scans</span>
+              <div id="scan-history-list" class="history-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
