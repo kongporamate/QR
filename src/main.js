@@ -18,56 +18,71 @@ const COPY = {
   en: {
     navCreate: 'Create',
     navScan: 'Scan',
-    heroTitle: 'QR Code Studio',
-    heroSub: 'Turn any URL into a refined, custom QR code.',
+    heroEyebrow: 'QR Code Generator',
+    heroTitle: 'Any link. Beautifully scannable.',
+    heroSub: 'Paste a URL, shape every detail, and export a crisp PNG in seconds.',
     lblUrl: 'Website URL',
-    urlValid: 'Valid URL',
-    urlInvalid: 'Invalid URL',
-    urlInvalidHint: 'Please enter a valid URL starting with https:// or http://',
-    invalidQrTitle: 'Enter a valid URL',
-    tabStyle: 'Style & Color',
-    tabDetails: 'Logo, Frame & Quality',
-    lblFinish: 'Presets',
+    urlInvalidHint: 'Enter a full link that starts with https:// or http://',
+    invalidQrTitle: 'Waiting for a valid link',
+
+    secAppearance: 'Appearance',
+    secAppearanceDesc: 'Start with a finish, then make it yours.',
+    lblFinish: 'Finish',
+    finGraphite: 'Graphite',
+    finMidnight: 'Midnight',
+    finTitanium: 'Titanium',
+    finBlue: 'Blue',
+    finAurora: 'Aurora',
+    finSunset: 'Sunset',
     lblColorMode: 'Fill',
     fillSolid: 'Solid',
     fillGradient: 'Gradient',
-    lblColors: 'Colors',
-    lblFg: 'Ink',
-    lblFg2: 'End',
-    lblBg: 'Surface',
     lblAngle: 'Direction',
-    lblPattern: 'Dots',
+    lblFg: 'Code color',
+    lblFg2: 'Gradient end',
+    lblEyeColor: 'Corner color',
+    lblBg: 'Background',
+
+    secShape: 'Shape',
+    secShapeDesc: 'Choose how every module and corner is drawn.',
+    lblPattern: 'Modules',
+    lblEyes: 'Corners',
     stSquare: 'Square',
     stRounded: 'Rounded',
     stDots: 'Dots',
     stClassy: 'Classy',
     stFluid: 'Fluid',
-    lblEyes: 'Corners',
-    lblEyeColor: 'Eye',
-    lblLogo: 'Center Logo',
-    btnAddLogo: 'Add Logo',
+    stCircle: 'Circle',
+
+    secDetails: 'Details',
+    secDetailsDesc: 'Add your brand and fine-tune for print.',
+    lblLogo: 'Center logo',
+    btnAddLogo: 'Add logo',
     btnChangeLogo: 'Change',
-    lblLogoSize: 'Logo Size',
-    lblCaption: 'Bottom Label (Optional)',
-    captionNote: 'Included in PNG',
-    lblMargin: 'Padding',
-    lblEc: 'Correction',
-    lblExportSize: 'PNG Size',
+    lblLogoSize: 'Logo size',
+    lblCaption: 'Caption',
+    lblMargin: 'Quiet zone',
+    lblEc: 'Error correction',
+    ecNote: 'Higher survives damage',
     btnPng: 'Download PNG',
-    scanUpload: 'Upload Image',
+
+    scanEyebrow: 'QR Code Scanner',
+    scanTitle: 'Point. Read. Done.',
+    scanSub: 'Drop an image, paste a screenshot, or use your camera.',
+    scanUpload: 'Image',
     scanCamera: 'Camera',
-    dropTitle: 'Drop an image or click to browse',
-    dropSub: 'PNG, JPG, WebP · Paste with Ctrl+V',
+    dropTitle: 'Drop an image here',
+    dropSub: 'or click to browse · ⌘V / Ctrl+V to paste',
     btnChooseImage: 'Choose Image',
     btnClear: 'Clear',
-    camReady: 'Live Camera Scanner',
-    camSub: 'Align any QR code inside the frame',
+    camReady: 'Camera is off',
+    camSub: 'Hold a QR code inside the frame',
     btnStartCam: 'Start Camera',
     btnStopCam: 'Stop Camera',
-    btnFlipCam: 'Flip Camera',
-    lblDecoded: 'Decoded Result',
-    resEmptyTitle: 'Waiting for a QR code',
-    resEmptySub: 'Scanned links or content will appear here',
+    btnFlipCam: 'Flip',
+    lblDecoded: 'Result',
+    resEmptyTitle: 'Nothing scanned yet',
+    resEmptySub: 'Decoded content appears here.',
     btnCopy: 'Copy',
     btnOpen: 'Open',
     btnOpenLink: 'Open Link',
@@ -75,60 +90,76 @@ const COPY = {
     btnCompose: 'Compose',
     lblRecent: 'Recent',
     statusReady: 'Ready',
+    footerNote: 'Everything runs in your browser. Nothing is uploaded.',
   },
   th: {
     navCreate: 'สร้าง',
     navScan: 'สแกน',
-    heroTitle: 'สตูดิโอ QR Code',
-    heroSub: 'เปลี่ยนทุก URL ให้เป็น QR Code ที่ปรับแต่งได้ดั่งใจ',
+    heroEyebrow: 'สร้าง QR Code',
+    heroTitle: 'ทุกลิงก์ สวยงาม และสแกนง่าย',
+    heroSub: 'วาง URL ปรับแต่งทุกรายละเอียด แล้วดาวน์โหลดเป็น PNG คมชัดในไม่กี่วินาที',
     lblUrl: 'ลิงก์เว็บไซต์ (URL)',
-    urlValid: 'URL ถูกต้อง',
-    urlInvalid: 'URL ไม่ถูกต้อง',
-    urlInvalidHint: 'กรุณากรอก URL ที่ขึ้นต้นด้วย https:// หรือ http://',
-    invalidQrTitle: 'กรอก URL ให้ถูกต้อง',
-    tabStyle: 'สไตล์และสี',
-    tabDetails: 'โลโก้ กรอบ และความละเอียด',
+    urlInvalidHint: 'กรุณากรอกลิงก์ที่ขึ้นต้นด้วย https:// หรือ http://',
+    invalidQrTitle: 'รอกรอกลิงก์ที่ถูกต้อง',
+
+    secAppearance: 'สีและพื้นผิว',
+    secAppearanceDesc: 'เลือกโทนสีสำเร็จรูป หรือปรับแต่งสีเองได้ทุกจุด',
     lblFinish: 'โทนสี',
+    finGraphite: 'กราไฟต์',
+    finMidnight: 'มิดไนต์',
+    finTitanium: 'ไทเทเนียม',
+    finBlue: 'น้ำเงิน',
+    finAurora: 'ออโรรา',
+    finSunset: 'ซันเซ็ต',
     lblColorMode: 'รูปแบบสี',
     fillSolid: 'สีเดียว',
     fillGradient: 'ไล่เฉด',
-    lblColors: 'สีโค้ด',
-    lblFg: 'สีหลัก',
-    lblFg2: 'สีปลาย',
-    lblBg: 'พื้นหลัง',
-    lblAngle: 'ทิศทาง',
+    lblAngle: 'ทิศทางไล่เฉด',
+    lblFg: 'สีโค้ด',
+    lblFg2: 'สีปลายไล่เฉด',
+    lblEyeColor: 'สีมุม QR',
+    lblBg: 'สีพื้นหลัง',
+
+    secShape: 'รูปทรง',
+    secShapeDesc: 'เลือกลวดลายของจุดและมุม QR Code',
     lblPattern: 'รูปแบบจุด',
+    lblEyes: 'รูปแบบมุม',
     stSquare: 'เหลี่ยม',
     stRounded: 'มน',
     stDots: 'กลม',
     stClassy: 'คลาสสิก',
     stFluid: 'เชื่อมต่อ',
-    lblEyes: 'มุม QR',
-    lblEyeColor: 'สีมุม',
+    stCircle: 'วงกลม',
+
+    secDetails: 'รายละเอียดเพิ่มเติม',
+    secDetailsDesc: 'เพิ่มโลโก้ ข้อความ และตั้งค่าความคมชัดสำหรับพิมพ์',
     lblLogo: 'โลโก้ตรงกลาง',
     btnAddLogo: 'เพิ่มโลโก้',
     btnChangeLogo: 'เปลี่ยน',
     lblLogoSize: 'ขนาดโลโก้',
-    lblCaption: 'ข้อความด้านล่าง (ไม่บังคับ)',
-    captionNote: 'รวมในไฟล์ PNG',
+    lblCaption: 'ข้อความด้านล่าง',
     lblMargin: 'ระยะขอบ',
     lblEc: 'ระดับแก้ไขข้อผิดพลาด',
-    lblExportSize: 'ขนาด PNG',
+    ecNote: 'ค่ายิ่งสูงยิ่งทนทานต่อรอยขีดข่วน',
     btnPng: 'ดาวน์โหลด PNG',
-    scanUpload: 'อัปโหลดรูป',
+
+    scanEyebrow: 'สแกน QR Code',
+    scanTitle: 'เล็ง อ่าน จบในทันที',
+    scanSub: 'วางรูปภาพ กดวางจากคลิปบอร์ด หรือเปิดกล้องเพื่อสแกนสด',
+    scanUpload: 'รูปภาพ',
     scanCamera: 'กล้อง',
-    dropTitle: 'ลากรูปมาวาง หรือคลิกเพื่อเลือกไฟล์',
-    dropSub: 'PNG, JPG, WebP · วางด้วย Ctrl+V',
+    dropTitle: 'ลากรูปมาวางที่นี่',
+    dropSub: 'หรือคลิกเพื่อเลือกไฟล์ · ⌘V / Ctrl+V เพื่อวาง',
     btnChooseImage: 'เลือกรูปภาพ',
     btnClear: 'ล้าง',
-    camReady: 'สแกนผ่านกล้องสด',
-    camSub: 'จัดตำแหน่ง QR Code ให้อยู่ในกรอบ',
+    camReady: 'กล้องปิดอยู่',
+    camSub: 'จัดตำแหน่ง QR Code ให้อยู่ภายในกรอบ',
     btnStartCam: 'เปิดกล้อง',
     btnStopCam: 'ปิดกล้อง',
     btnFlipCam: 'สลับกล้อง',
-    lblDecoded: 'ผลลัพธ์การสแกน',
-    resEmptyTitle: 'รอสแกน QR Code',
-    resEmptySub: 'ลิงก์หรือข้อมูลที่สแกนจะแสดงที่นี่',
+    lblDecoded: 'ผลลัพธ์',
+    resEmptyTitle: 'ยังไม่มีข้อมูลที่สแกน',
+    resEmptySub: 'ข้อมูลที่อ่านได้จะแสดงที่นี่',
     btnCopy: 'คัดลอก',
     btnOpen: 'เปิด',
     btnOpenLink: 'เปิดลิงก์',
@@ -136,13 +167,14 @@ const COPY = {
     btnCompose: 'ส่งอีเมล',
     lblRecent: 'ล่าสุด',
     statusReady: 'พร้อม',
+    footerNote: 'ทำงานบนเบราว์เซอร์ของคุณทั้งหมด ไม่มีการอัปโหลดข้อมูล',
   },
 };
 
 const state = {
   lang: 'en',
+  theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
   activeTab: 'create',
-  custTab: 'style',
   urlInput: 'https://kong-qr.vercel.app',
   urlValid: true,
   normalizedUrl: 'https://kong-qr.vercel.app/',
@@ -155,7 +187,7 @@ const state = {
   gradientAngle: 45,
   bgColor: FINISHES.porcelain.bg,
   dotStyle: 'square',
-  eyeStyle: 'square',
+  eyeStyle: 'rounded',
   eyeColor: FINISHES.porcelain.eyeColor,
   customEyeColor: false,
 
@@ -182,19 +214,18 @@ const state = {
 };
 
 const dom = {
+  globalNav: document.getElementById('global-nav'),
   btnLang: document.getElementById('btn-lang'),
+  btnTheme: document.getElementById('btn-theme'),
   tabCreate: document.getElementById('tab-create'),
   tabScan: document.getElementById('tab-scan'),
   panelCreate: document.getElementById('panel-create'),
   panelScan: document.getElementById('panel-scan'),
 
+  urlBar: document.getElementById('url-bar'),
   urlInput: document.getElementById('qr-url-input'),
   urlStatusBadge: document.getElementById('url-status-badge'),
   urlErrorHint: document.getElementById('url-error-hint'),
-
-  custTabs: document.querySelectorAll('[data-cust-tab]'),
-  custPaneStyle: document.getElementById('cust-pane-style'),
-  custPaneDetails: document.getElementById('cust-pane-details'),
 
   finishBtns: document.querySelectorAll('[data-finish]'),
   fillModeBtns: document.querySelectorAll('[data-fill-mode]'),
@@ -210,6 +241,10 @@ const dom = {
   previewFg2: document.getElementById('preview-fg2'),
   previewBg: document.getElementById('preview-bg'),
   previewEye: document.getElementById('preview-eye'),
+  hexFg: document.getElementById('hex-fg'),
+  hexFg2: document.getElementById('hex-fg2'),
+  hexBg: document.getElementById('hex-bg'),
+  hexEye: document.getElementById('hex-eye'),
 
   dotStyleBtns: document.querySelectorAll('[data-dot-style]'),
   eyeStyleBtns: document.querySelectorAll('[data-eye-style]'),
@@ -276,6 +311,125 @@ function t(key) {
   return COPY[state.lang][key] || COPY.en[key] || key;
 }
 
+// ========================
+// THEME TOGGLE (Light default / Dark toggle)
+// ========================
+function applyTheme(theme) {
+  state.theme = theme;
+  document.documentElement.dataset.theme = theme;
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', theme === 'dark' ? '#000000' : '#ffffff');
+  }
+  dom.btnTheme.setAttribute(
+    'aria-label',
+    theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+  );
+  try {
+    localStorage.setItem('kqr-theme', theme);
+  } catch {
+    // Ignore storage restriction
+  }
+}
+
+// ========================
+// SLIDING SEGMENT INDICATORS
+// ========================
+const segmentControllers = [];
+
+function setupSegmentedIndicator(container, itemSelector, indicatorClass) {
+  if (!container) return;
+  const indicator = document.createElement('span');
+  indicator.className = indicatorClass;
+  indicator.setAttribute('aria-hidden', 'true');
+  container.prepend(indicator);
+
+  function update(instant = false) {
+    const active = container.querySelector(`${itemSelector}.is-active`);
+    if (!active) {
+      indicator.style.opacity = '0';
+      return;
+    }
+    const width = active.offsetWidth;
+    const left = active.offsetLeft - 3;
+    if (width === 0) return;
+
+    if (instant) indicator.style.transition = 'none';
+    indicator.style.opacity = '1';
+    indicator.style.width = `${width}px`;
+    indicator.style.transform = `translateX(${left}px)`;
+    if (instant) {
+      // Trigger reflow so subsequent transitions animate cleanly
+      void indicator.offsetWidth;
+      indicator.style.transition = '';
+    }
+  }
+
+  segmentControllers.push(update);
+  return update;
+}
+
+function initAllSegmentedIndicators() {
+  setupSegmentedIndicator(document.querySelector('.nav-links'), '.nav-link', 'nav-indicator');
+  document.querySelectorAll('.segmented').forEach((seg) => {
+    setupSegmentedIndicator(seg, '.seg', 'seg-indicator');
+  });
+  refreshIndicators(true);
+}
+
+function refreshIndicators(instant = false) {
+  requestAnimationFrame(() => {
+    segmentControllers.forEach((fn) => fn(instant));
+  });
+}
+
+// ========================
+// SLIDER PROGRESS TRACK
+// ========================
+function updateSliderFill(input) {
+  if (!input) return;
+  const min = Number(input.min || 0);
+  const max = Number(input.max || 100);
+  const val = Number(input.value || 0);
+  const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+  input.style.setProperty('--pct', `${pct}%`);
+}
+
+// ========================
+// SCROLL & REVEAL POLISH
+// ========================
+function initScrollAndReveals() {
+  const onScroll = () => {
+    dom.globalNav.classList.toggle('is-scrolled', window.scrollY > 8);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+    );
+    revealEls.forEach((el, idx) => {
+      el.style.transitionDelay = `${Math.min(idx * 55, 220)}ms`;
+      io.observe(el);
+    });
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+}
+
+// ========================
+// LANGUAGE & TOAST
+// ========================
 function applyLanguage(lang) {
   state.lang = lang;
   document.documentElement.lang = lang;
@@ -286,12 +440,12 @@ function applyLanguage(lang) {
       el.textContent = COPY[lang][key];
     }
   });
-  dom.urlStatusBadge.textContent = state.urlValid ? t('urlValid') : t('urlInvalid');
   dom.btnAddLogo.textContent = state.logoDataUrl ? t('btnChangeLogo') : t('btnAddLogo');
   dom.btnToggleCamera.textContent = state.cameraActive ? t('btnStopCam') : t('btnStartCam');
   if (!state.currentScanResult) {
     dom.scanTypeTag.textContent = t('statusReady');
   }
+  refreshIndicators(false);
 }
 
 let toastTimer = null;
@@ -299,7 +453,7 @@ function showToast(message) {
   dom.toast.textContent = message;
   dom.toast.classList.add('is-visible');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => dom.toast.classList.remove('is-visible'), 2100);
+  toastTimer = setTimeout(() => dom.toast.classList.remove('is-visible'), 2200);
 }
 
 // ========================
@@ -307,8 +461,8 @@ function showToast(message) {
 // ========================
 function syncColorControls() {
   const isGrad = state.fillMode === 'gradient';
-  dom.wellGradWrap.classList.toggle('is-hidden', !isGrad);
-  dom.rowGradAngle.classList.toggle('is-hidden', !isGrad);
+  dom.wellGradWrap.classList.toggle('is-collapsed', !isGrad);
+  dom.rowGradAngle.classList.toggle('is-collapsed', !isGrad);
 
   dom.fillModeBtns.forEach((btn) => {
     const active = btn.dataset.fillMode === state.fillMode;
@@ -325,13 +479,32 @@ function syncColorControls() {
   dom.previewFg2.style.backgroundColor = state.fgColor2;
   dom.previewBg.style.backgroundColor = state.bgColor;
   dom.previewEye.style.backgroundColor = state.eyeColor;
+
+  dom.hexFg.textContent = state.fgColor.toUpperCase();
+  dom.hexFg2.textContent = state.fgColor2.toUpperCase();
+  dom.hexBg.textContent = state.bgColor.toUpperCase();
+  dom.hexEye.textContent = state.eyeColor.toUpperCase();
+
   dom.qrPedestal.style.backgroundColor = state.bgColor;
+  refreshIndicators(false);
 }
 
 function syncEcButtons(activeEc) {
   dom.ecBtns.forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.ec === activeEc);
   });
+  refreshIndicators(false);
+}
+
+let hasInitialRendered = false;
+function pulseQrPreview() {
+  if (!hasInitialRendered) {
+    hasInitialRendered = true;
+    return;
+  }
+  dom.qrStage.classList.remove('is-updating');
+  void dom.qrStage.offsetWidth;
+  dom.qrStage.classList.add('is-updating');
 }
 
 function renderQr() {
@@ -340,11 +513,10 @@ function renderQr() {
   const check = validateUrl(state.urlInput);
   state.urlValid = check.valid;
 
-  dom.urlInput.classList.toggle('is-invalid', !check.valid);
+  dom.urlBar.classList.toggle('is-invalid', !check.valid);
   dom.urlStatusBadge.classList.toggle('is-valid', check.valid);
   dom.urlStatusBadge.classList.toggle('is-invalid', !check.valid);
-  dom.urlStatusBadge.textContent = check.valid ? t('urlValid') : t('urlInvalid');
-  dom.urlErrorHint.classList.toggle('is-hidden', check.valid);
+  dom.urlErrorHint.classList.toggle('is-shown', !check.valid);
   dom.btnDownloadPng.disabled = !check.valid;
 
   if (!check.valid) {
@@ -352,7 +524,7 @@ function renderQr() {
     dom.qrStage.classList.add('is-hidden');
     dom.qrInvalidOverlay.classList.remove('is-hidden');
     dom.previewDomainTag.textContent = '—';
-    dom.previewEcTag.textContent = `PNG ${state.pngSize}px`;
+    dom.previewEcTag.textContent = `${state.pngSize} × ${state.pngSize} px · PNG`;
     return;
   }
 
@@ -382,8 +554,11 @@ function renderQr() {
     state.currentSvg = svg;
     state.currentAspectRatio = height / width;
     dom.qrStage.innerHTML = svg;
+    pulseQrPreview();
+
+    const outH = Math.round(state.pngSize * state.currentAspectRatio);
     dom.previewDomainTag.textContent = state.hostname;
-    dom.previewEcTag.textContent = `PNG ${state.pngSize}px · EC ${ecLevel}`;
+    dom.previewEcTag.textContent = `${state.pngSize} × ${outH} px · PNG · EC ${ecLevel}`;
     syncEcButtons(ecLevel);
   } catch (err) {
     console.error('QR generation failed:', err);
@@ -392,6 +567,7 @@ function renderQr() {
 }
 
 function setActiveTab(tab) {
+  if (state.activeTab === tab) return;
   state.activeTab = tab;
   const isCreate = tab === 'create';
 
@@ -400,22 +576,16 @@ function setActiveTab(tab) {
   dom.tabScan.classList.toggle('is-active', !isCreate);
   dom.tabScan.setAttribute('aria-selected', String(!isCreate));
 
-  dom.panelCreate.classList.toggle('is-hidden', !isCreate);
-  dom.panelScan.classList.toggle('is-hidden', isCreate);
+  dom.panelCreate.hidden = !isCreate;
+  dom.panelScan.hidden = isCreate;
+
+  const activePanel = isCreate ? dom.panelCreate : dom.panelScan;
+  activePanel.classList.remove('is-entering');
+  void activePanel.offsetWidth;
+  activePanel.classList.add('is-entering');
 
   if (isCreate && state.cameraActive) stopCamera();
-}
-
-function setCustTab(tab) {
-  state.custTab = tab;
-  const isStyle = tab === 'style';
-  dom.custTabs.forEach((btn) => {
-    const active = btn.dataset.custTab === tab;
-    btn.classList.toggle('is-active', active);
-    btn.setAttribute('aria-selected', String(active));
-  });
-  dom.custPaneStyle.classList.toggle('is-hidden', !isStyle);
-  dom.custPaneDetails.classList.toggle('is-hidden', isStyle);
+  refreshIndicators(false);
 }
 
 function applyFinish(key) {
@@ -452,7 +622,7 @@ function handleLogoUpload(file) {
     dom.logoThumb.src = state.logoDataUrl;
     dom.logoFilename.textContent = file.name;
     dom.logoChip.classList.remove('is-hidden');
-    dom.rowLogoSize.classList.remove('is-hidden');
+    dom.rowLogoSize.classList.remove('is-collapsed');
     dom.btnAddLogo.textContent = t('btnChangeLogo');
     renderQr();
     showToast(state.lang === 'th' ? 'เพิ่มโลโก้แล้ว' : 'Logo added');
@@ -465,7 +635,7 @@ function removeLogo() {
   state.logoName = '';
   dom.logoInput.value = '';
   dom.logoChip.classList.add('is-hidden');
-  dom.rowLogoSize.classList.add('is-hidden');
+  dom.rowLogoSize.classList.add('is-collapsed');
   dom.btnAddLogo.textContent = t('btnAddLogo');
   renderQr();
 }
@@ -496,6 +666,7 @@ function setScanMode(mode) {
 
   if (isUpload && state.cameraActive) stopCamera();
   setScanFeedback('');
+  refreshIndicators(false);
 }
 
 function buildIosGroup(rows) {
@@ -638,7 +809,7 @@ async function startCamera() {
     return;
   }
   try {
-    setScanFeedback('Requesting camera...');
+    setScanFeedback(state.lang === 'th' ? 'กำลังขอสิทธิ์กล้อง...' : 'Requesting camera...');
     const stream = await navigator.mediaDevices.getUserMedia({
       video: { facingMode: { ideal: state.facingMode }, width: { ideal: 1280 }, height: { ideal: 720 } },
       audio: false,
@@ -653,7 +824,7 @@ async function startCamera() {
     dom.scanReticle.classList.remove('is-hidden');
     dom.cameraPlaceholder.classList.add('is-hidden');
     dom.btnToggleCamera.textContent = t('btnStopCam');
-    setScanFeedback('Scanning...');
+    setScanFeedback(state.lang === 'th' ? 'กำลังสแกน...' : 'Scanning...');
 
     if (navigator.mediaDevices.enumerateDevices) {
       const devices = await navigator.mediaDevices.enumerateDevices();
@@ -714,7 +885,7 @@ function scanCameraLoop() {
       if (decoded.data !== state.lastDecodedRaw || now - state.lastCameraDecodeAt > 2500) {
         state.lastDecodedRaw = decoded.data;
         state.lastCameraDecodeAt = now;
-        handleDecodedValue(decoded.data, 'Decoded from camera');
+        handleDecodedValue(decoded.data, state.lang === 'th' ? 'สแกนจากกล้องสำเร็จ' : 'Decoded from camera');
         showToast(state.lang === 'th' ? 'สแกนสำเร็จ' : 'QR decoded');
       }
     }
@@ -728,7 +899,7 @@ async function handleScanImageFile(file) {
     setScanFeedback('Select a valid image file', 'is-error');
     return;
   }
-  setScanFeedback('Decoding...');
+  setScanFeedback(state.lang === 'th' ? 'กำลังอ่าน...' : 'Decoding...');
   try {
     const { result, canvas } = await decodeQrFromImageFile(file);
     const preview = dom.uploadPreviewCanvas;
@@ -775,12 +946,12 @@ dom.btnLang.addEventListener('click', () => {
   applyLanguage(state.lang === 'en' ? 'th' : 'en');
 });
 
+dom.btnTheme.addEventListener('click', () => {
+  applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+});
+
 dom.tabCreate.addEventListener('click', () => setActiveTab('create'));
 dom.tabScan.addEventListener('click', () => setActiveTab('scan'));
-
-dom.custTabs.forEach((btn) => {
-  btn.addEventListener('click', () => setCustTab(btn.dataset.custTab));
-});
 
 dom.urlInput.addEventListener('input', (e) => {
   state.urlInput = e.target.value;
@@ -803,6 +974,7 @@ dom.angleBtns.forEach((btn) => {
   btn.addEventListener('click', () => {
     state.gradientAngle = Number(btn.dataset.angle);
     dom.angleBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+    refreshIndicators(false);
     renderQr();
   });
 });
@@ -867,6 +1039,7 @@ dom.rangeLogoSize.addEventListener('input', (e) => {
   const pct = Number(e.target.value);
   state.logoScale = pct / 100;
   dom.valLogoSize.textContent = `${pct}%`;
+  updateSliderFill(e.target);
   renderQr();
 });
 
@@ -878,6 +1051,7 @@ dom.captionInput.addEventListener('input', (e) => {
 dom.rangeMargin.addEventListener('input', (e) => {
   state.margin = Number(e.target.value);
   dom.valMargin.textContent = String(state.margin);
+  updateSliderFill(e.target);
   renderQr();
 });
 
@@ -892,6 +1066,7 @@ dom.pngSizeBtns.forEach((btn) => {
   btn.addEventListener('click', () => {
     state.pngSize = Number(btn.dataset.pngSize);
     dom.pngSizeBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+    refreshIndicators(false);
     renderQr();
   });
 });
@@ -1003,4 +1178,17 @@ dom.btnClearResult.addEventListener('click', () => {
 
 dom.btnClearUpload.addEventListener('click', clearUploadedImage);
 
+window.addEventListener('resize', () => refreshIndicators(true));
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => refreshIndicators(true));
+}
+
+// ========================
+// INIT
+// ========================
+applyTheme(state.theme);
+updateSliderFill(dom.rangeLogoSize);
+updateSliderFill(dom.rangeMargin);
+initScrollAndReveals();
+initAllSegmentedIndicators();
 renderQr();
