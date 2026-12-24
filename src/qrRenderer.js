@@ -1,11 +1,65 @@
 import QRCode from 'qrcode';
 
 export const FINISHES = {
-  porcelain: { fg: '#1d1d1f', bg: '#ffffff' },
-  midnight: { fg: '#f5f5f7', bg: '#111113' },
-  titanium: { fg: '#e5e5ea', bg: '#1c1c1e' },
-  sapphire: { fg: '#0071e3', bg: '#ffffff' },
+  porcelain: {
+    fillMode: 'solid',
+    fg: '#1d1d1f',
+    fg2: '#0071e3',
+    bg: '#ffffff',
+    eyeColor: '#1d1d1f',
+  },
+  midnight: {
+    fillMode: 'solid',
+    fg: '#f5f5f7',
+    fg2: '#2997ff',
+    bg: '#111113',
+    eyeColor: '#f5f5f7',
+  },
+  titanium: {
+    fillMode: 'solid',
+    fg: '#e5e5ea',
+    fg2: '#a1a1a6',
+    bg: '#1c1c1e',
+    eyeColor: '#e5e5ea',
+  },
+  sapphire: {
+    fillMode: 'solid',
+    fg: '#0071e3',
+    fg2: '#2997ff',
+    bg: '#ffffff',
+    eyeColor: '#0071e3',
+  },
+  aurora: {
+    fillMode: 'gradient',
+    fg: '#2997ff',
+    fg2: '#30d158',
+    bg: '#111113',
+    eyeColor: '#2997ff',
+  },
+  sunset: {
+    fillMode: 'gradient',
+    fg: '#ff375f',
+    fg2: '#ff9f0a',
+    bg: '#111113',
+    eyeColor: '#ff375f',
+  },
 };
+
+export function validateUrl(raw) {
+  const value = String(raw || '').trim();
+  if (!value || /\s/.test(value)) return { valid: false };
+  try {
+    const parsed = new URL(value);
+    const validProto = parsed.protocol === 'http:' || parsed.protocol === 'https:';
+    const host = parsed.hostname || '';
+    const validHost =
+      host.includes('.') && !host.startsWith('.') && !host.endsWith('.') && host.length >= 3;
+    if (!validProto || !validHost) return { valid: false };
+    return { valid: true, normalized: parsed.href, hostname: host };
+  } catch {
+    return { valid: false };
+  }
+}
 
 function escapeXml(str) {
   return String(str)
@@ -13,42 +67,6 @@ function escapeXml(str) {
     .replace(/"/g, '&quot;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
-}
-
-function escapeWifiField(value) {
-  return String(value || '').replace(/([\\;,:"])/g, '\\$1');
-}
-
-export function buildWifiPayload({ ssid, password, security, hidden }) {
-  const cleanSsid = escapeWifiField(ssid.trim());
-  const cleanPass = security === 'nopass' ? '' : escapeWifiField(password);
-  const sec = security || 'WPA';
-  const hiddenFlag = hidden ? 'true' : 'false';
-  return `WIFI:T:${sec};S:${cleanSsid};P:${cleanPass};H:${hiddenFlag};;`;
-}
-
-export function buildEmailPayload({ to, subject, body }) {
-  const cleanTo = String(to || '').trim();
-  const params = new URLSearchParams();
-  if (subject && subject.trim()) params.set('subject', subject.trim());
-  if (body && body.trim()) params.set('body', body.trim());
-  const qs = params.toString();
-  return `mailto:${cleanTo}${qs ? `?${qs}` : ''}`;
-}
-
-export function buildPhonePayload(phone) {
-  const cleaned = String(phone || '').replace(/[^\d+]/g, '');
-  return cleaned ? `tel:${cleaned}` : 'tel:+66812345678';
-}
-
-export function buildContactPayload({ name, org, phone, email }) {
-  const cleanName = String(name || '').trim() || 'Contact';
-  const lines = ['BEGIN:VCARD', 'VERSION:3.0', `FN:${cleanName}`];
-  if (org && org.trim()) lines.push(`ORG:${org.trim()}`);
-  if (phone && phone.trim()) lines.push(`TEL;TYPE=CELL:${phone.trim()}`);
-  if (email && email.trim()) lines.push(`EMAIL:${email.trim()}`);
-  lines.push('END:VCARD');
-  return lines.join('\n');
 }
 
 function isFinderModule(row, col, count) {
@@ -59,71 +77,144 @@ function isFinderModule(row, col, count) {
   );
 }
 
-function roundedRectPath(x, y, w, h, r) {
-  const rad = Math.min(r, w / 2, h / 2);
-  if (rad <= 0) {
-    return `M${x.toFixed(2)},${y.toFixed(2)}h${w.toFixed(2)}v${h.toFixed(2)}h-${w.toFixed(2)}Z`;
-  }
+function customCornersPath(x, y, w, h, tl, tr, br, bl) {
+  const rTL = Math.min(tl, w / 2, h / 2);
+  const rTR = Math.min(tr, w / 2, h / 2);
+  const rBR = Math.min(br, w / 2, h / 2);
+  const rBL = Math.min(bl, w / 2, h / 2);
   return [
-    `M${(x + rad).toFixed(2)},${y.toFixed(2)}`,
-    `H${(x + w - rad).toFixed(2)}`,
-    `A${rad.toFixed(2)},${rad.toFixed(2)} 0 0 1 ${(x + w).toFixed(2)},${(y + rad).toFixed(2)}`,
-    `V${(y + h - rad).toFixed(2)}`,
-    `A${rad.toFixed(2)},${rad.toFixed(2)} 0 0 1 ${(x + w - rad).toFixed(2)},${(y + h).toFixed(2)}`,
-    `H${(x + rad).toFixed(2)}`,
-    `A${rad.toFixed(2)},${rad.toFixed(2)} 0 0 1 ${x.toFixed(2)},${(y + h - rad).toFixed(2)}`,
-    `V${(y + rad).toFixed(2)}`,
-    `A${rad.toFixed(2)},${rad.toFixed(2)} 0 0 1 ${(x + rad).toFixed(2)},${y.toFixed(2)}`,
+    `M${(x + rTL).toFixed(2)},${y.toFixed(2)}`,
+    `H${(x + w - rTR).toFixed(2)}`,
+    rTR > 0 ? `A${rTR.toFixed(2)},${rTR.toFixed(2)} 0 0 1 ${(x + w).toFixed(2)},${(y + rTR).toFixed(2)}` : '',
+    `V${(y + h - rBR).toFixed(2)}`,
+    rBR > 0 ? `A${rBR.toFixed(2)},${rBR.toFixed(2)} 0 0 1 ${(x + w - rBR).toFixed(2)},${(y + h).toFixed(2)}` : '',
+    `H${(x + rBL).toFixed(2)}`,
+    rBL > 0 ? `A${rBL.toFixed(2)},${rBL.toFixed(2)} 0 0 1 ${x.toFixed(2)},${(y + h - rBL).toFixed(2)}` : '',
+    `V${(y + rTL).toFixed(2)}`,
+    rTL > 0 ? `A${rTL.toFixed(2)},${rTL.toFixed(2)} 0 0 1 ${(x + rTL).toFixed(2)},${y.toFixed(2)}` : '',
     'Z',
-  ].join(' ');
+  ]
+    .filter(Boolean)
+    .join(' ');
 }
 
-function buildFinder(x, y, cell, dotStyle, color) {
-  const outerR = dotStyle === 'square' ? 0 : dotStyle === 'rounded' ? cell * 1.2 : cell * 1.8;
-  const holeR = dotStyle === 'square' ? 0 : dotStyle === 'rounded' ? cell * 0.65 : cell * 1.1;
-  const innerR = dotStyle === 'square' ? 0 : dotStyle === 'rounded' ? cell * 0.55 : cell * 1.5;
+function buildFinder(x, y, cell, eyeStyle, color) {
+  let outerR = 0;
+  let holeR = 0;
+  let innerR = 0;
 
-  const outerPath = roundedRectPath(x, y, cell * 7, cell * 7, outerR);
-  const holePath = roundedRectPath(x + cell, y + cell, cell * 5, cell * 5, holeR);
+  if (eyeStyle === 'rounded') {
+    outerR = cell * 1.4;
+    holeR = cell * 0.85;
+    innerR = cell * 0.65;
+  } else if (eyeStyle === 'dot') {
+    outerR = cell * 3.5;
+    holeR = cell * 2.5;
+    innerR = cell * 1.5;
+  }
+
+  const outerPath = customCornersPath(x, y, cell * 7, cell * 7, outerR, outerR, outerR, outerR);
+  const holePath = customCornersPath(
+    x + cell,
+    y + cell,
+    cell * 5,
+    cell * 5,
+    holeR,
+    holeR,
+    holeR,
+    holeR
+  );
 
   let innerMarkup = '';
-  if (dotStyle === 'dots') {
-    const cx = x + cell * 3.5;
-    const cy = y + cell * 3.5;
-    innerMarkup = `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${(cell * 1.5).toFixed(2)}" fill="${color}" />`;
+  if (eyeStyle === 'dot') {
+    innerMarkup = `<circle cx="${(x + cell * 3.5).toFixed(2)}" cy="${(y + cell * 3.5).toFixed(2)}" r="${(cell * 1.5).toFixed(2)}" fill="${color}" />`;
   } else {
-    const innerPath = roundedRectPath(x + cell * 2, y + cell * 2, cell * 3, cell * 3, innerR);
+    const innerPath = customCornersPath(
+      x + cell * 2,
+      y + cell * 2,
+      cell * 3,
+      cell * 3,
+      innerR,
+      innerR,
+      innerR,
+      innerR
+    );
     innerMarkup = `<path d="${innerPath}" fill="${color}" />`;
   }
 
   return `<path d="${outerPath} ${holePath}" fill="${color}" fill-rule="evenodd" />${innerMarkup}`;
 }
 
+function gradientCoords(angleDeg, offset, span) {
+  const rad = ((angleDeg - 45) * Math.PI) / 180;
+  const cx = offset + span / 2;
+  const cy = offset + span / 2;
+  const r = span / 2;
+  const dx = Math.cos(rad) * r;
+  const dy = Math.sin(rad) * r;
+  return {
+    x1: (cx - dx).toFixed(1),
+    y1: (cy - dy).toFixed(1),
+    x2: (cx + dx).toFixed(1),
+    y2: (cy + dy).toFixed(1),
+  };
+}
+
 export function generateQrSvg({
-  text,
+  url,
+  fillMode = 'solid',
   fgColor = '#1d1d1f',
+  fgColor2 = '#2997ff',
+  gradientAngle = 45,
   bgColor = '#ffffff',
   dotStyle = 'square',
+  eyeStyle = 'square',
+  eyeColor = '#1d1d1f',
   logoDataUrl = null,
+  logoScale = 0.22,
+  margin = 3,
+  ecLevel = 'M',
+  caption = '',
 }) {
-  const payload = text && text.trim().length > 0 ? text : 'https://kong-qr.vercel.app';
-  const ecLevel = logoDataUrl ? 'H' : 'M';
-  const qr = QRCode.create(payload, { errorCorrectionLevel: ecLevel });
+  const effectiveEc = logoDataUrl ? 'H' : ecLevel;
+  const qr = QRCode.create(url, { errorCorrectionLevel: effectiveEc });
 
   const count = qr.modules.size;
-  const marginModules = 2.5;
-  const viewBoxSize = 400;
-  const cell = viewBoxSize / (count + marginModules * 2);
-  const offset = marginModules * cell;
-  const fill = escapeXml(fgColor);
-  const bg = escapeXml(bgColor);
+  const vbW = 400;
+  const cleanCaption = String(caption || '').trim();
+  const captionHeight = cleanCaption ? 46 : 0;
+  const vbH = vbW + captionHeight;
 
-  const logoSpan = Math.ceil(count * 0.22);
+  const cell = vbW / (count + margin * 2);
+  const offset = margin * cell;
+
+  const isDark = (r, c) => {
+    if (r < 0 || c < 0 || r >= count || c >= count) return false;
+    return Boolean(qr.modules.get(r, c));
+  };
+
+  const logoSpan = Math.ceil(count * logoScale);
   const logoStart = Math.floor((count - logoSpan) / 2);
   const logoEnd = logoStart + logoSpan;
 
   const inLogoCutout = (r, c) =>
     Boolean(logoDataUrl) && r >= logoStart && r < logoEnd && c >= logoStart && c < logoEnd;
+
+  const useGradient = fillMode === 'gradient';
+  const moduleFill = useGradient ? 'url(#kong-qr-grad)' : escapeXml(fgColor);
+  const finderFill = escapeXml(eyeColor || fgColor);
+  const bg = escapeXml(bgColor);
+
+  const defsParts = [];
+  if (useGradient) {
+    const coords = gradientCoords(Number(gradientAngle) || 45, offset, count * cell);
+    defsParts.push(
+      `<linearGradient id="kong-qr-grad" gradientUnits="userSpaceOnUse" x1="${coords.x1}" y1="${coords.y1}" x2="${coords.x2}" y2="${coords.y2}">
+        <stop offset="0%" stop-color="${escapeXml(fgColor)}" />
+        <stop offset="100%" stop-color="${escapeXml(fgColor2)}" />
+      </linearGradient>`
+    );
+  }
 
   const parts = [];
 
@@ -133,12 +224,12 @@ export function generateQrSvg({
     [count - 7, 0],
   ];
   for (const [fr, fc] of finders) {
-    parts.push(buildFinder(offset + fc * cell, offset + fr * cell, cell, dotStyle, fill));
+    parts.push(buildFinder(offset + fc * cell, offset + fr * cell, cell, eyeStyle, finderFill));
   }
 
   for (let r = 0; r < count; r += 1) {
     for (let c = 0; c < count; c += 1) {
-      if (!qr.modules.get(r, c)) continue;
+      if (!isDark(r, c)) continue;
       if (isFinderModule(r, c, count)) continue;
       if (inLogoCutout(r, c)) continue;
 
@@ -148,23 +239,47 @@ export function generateQrSvg({
       if (dotStyle === 'dots') {
         const cx = x + cell / 2;
         const cy = y + cell / 2;
-        parts.push(`<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${(cell * 0.42).toFixed(2)}" fill="${fill}" />`);
+        parts.push(
+          `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${(cell * 0.43).toFixed(2)}" fill="${moduleFill}" />`
+        );
       } else if (dotStyle === 'rounded') {
         const inset = cell * 0.04;
         const size = cell - inset * 2;
         parts.push(
-          `<rect x="${(x + inset).toFixed(2)}" y="${(y + inset).toFixed(2)}" width="${size.toFixed(2)}" height="${size.toFixed(2)}" rx="${(cell * 0.32).toFixed(2)}" fill="${fill}" />`
+          `<rect x="${(x + inset).toFixed(2)}" y="${(y + inset).toFixed(2)}" width="${size.toFixed(2)}" height="${size.toFixed(2)}" rx="${(cell * 0.32).toFixed(2)}" fill="${moduleFill}" />`
         );
+      } else if (dotStyle === 'classy') {
+        const inset = cell * 0.03;
+        const size = cell - inset * 2;
+        const rad = cell * 0.44;
+        const d = customCornersPath(x + inset, y + inset, size, size, rad, 0, rad, 0);
+        parts.push(`<path d="${d}" fill="${moduleFill}" />`);
+      } else if (dotStyle === 'extra-rounded') {
+        const top = isDark(r - 1, c) && !isFinderModule(r - 1, c, count) && !inLogoCutout(r - 1, c);
+        const bottom = isDark(r + 1, c) && !isFinderModule(r + 1, c, count) && !inLogoCutout(r + 1, c);
+        const left = isDark(r, c - 1) && !isFinderModule(r, c - 1, count) && !inLogoCutout(r, c - 1);
+        const right = isDark(r, c + 1) && !isFinderModule(r, c + 1, count) && !inLogoCutout(r, c + 1);
+        const rad = cell * 0.48;
+        const d = customCornersPath(
+          x,
+          y,
+          cell + 0.3,
+          cell + 0.3,
+          !top && !left ? rad : 0,
+          !top && !right ? rad : 0,
+          !bottom && !right ? rad : 0,
+          !bottom && !left ? rad : 0
+        );
+        parts.push(`<path d="${d}" fill="${moduleFill}" />`);
       } else {
         const size = cell + 0.6;
         parts.push(
-          `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${size.toFixed(2)}" height="${size.toFixed(2)}" fill="${fill}" />`
+          `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${size.toFixed(2)}" height="${size.toFixed(2)}" fill="${moduleFill}" />`
         );
       }
     }
   }
 
-  let defs = '';
   let logoLayer = '';
   if (logoDataUrl) {
     const padX = offset + logoStart * cell;
@@ -175,36 +290,33 @@ export function generateQrSvg({
     const imgSize = padSize - inset * 2;
     const imgR = imgSize * 0.18;
 
-    defs = `<defs><clipPath id="kong-logo-clip"><rect x="${(padX + inset).toFixed(2)}" y="${(padY + inset).toFixed(2)}" width="${imgSize.toFixed(2)}" height="${imgSize.toFixed(2)}" rx="${imgR.toFixed(2)}" /></clipPath></defs>`;
+    defsParts.push(
+      `<clipPath id="kong-logo-clip"><rect x="${(padX + inset).toFixed(2)}" y="${(padY + inset).toFixed(2)}" width="${imgSize.toFixed(2)}" height="${imgSize.toFixed(2)}" rx="${imgR.toFixed(2)}" /></clipPath>`
+    );
     logoLayer = `
   <rect x="${padX.toFixed(2)}" y="${padY.toFixed(2)}" width="${padSize.toFixed(2)}" height="${padSize.toFixed(2)}" rx="${padR.toFixed(2)}" fill="${bg}" />
   <image href="${escapeXml(logoDataUrl)}" x="${(padX + inset).toFixed(2)}" y="${(padY + inset).toFixed(2)}" width="${imgSize.toFixed(2)}" height="${imgSize.toFixed(2)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#kong-logo-clip)" />`;
   }
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${viewBoxSize} ${viewBoxSize}" width="${viewBoxSize}" height="${viewBoxSize}" role="img" aria-label="QR Code">
-  ${defs}
-  <rect width="${viewBoxSize}" height="${viewBoxSize}" fill="${bg}" />
-  <g>${parts.join('')}</g>${logoLayer}
+  let captionLayer = '';
+  if (cleanCaption) {
+    const textColor = escapeXml(fgColor);
+    const textY = vbW + 18;
+    captionLayer = `
+  <text x="${vbW / 2}" y="${textY}" text-anchor="middle" dominant-baseline="middle" fill="${textColor}" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Noto Sans Thai', sans-serif" font-size="18" font-weight="600" letter-spacing="1.4">${escapeXml(cleanCaption)}</text>`;
+  }
+
+  const defsBlock = defsParts.length ? `<defs>${defsParts.join('')}</defs>` : '';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vbW} ${vbH}" width="${vbW}" height="${vbH}" role="img" aria-label="QR Code">
+  ${defsBlock}
+  <rect width="${vbW}" height="${vbH}" fill="${bg}" />
+  <g>${parts.join('')}</g>${logoLayer}${captionLayer}
 </svg>`;
 
-  return { svg, ecLevel };
+  return { svg, ecLevel: effectiveEc, width: vbW, height: vbH };
 }
 
-export function downloadSvgFile(svgMarkup, filename = 'kong-qr.svg') {
-  const blob = new Blob([`<?xml version="1.0" encoding="UTF-8"?>\n${svgMarkup}`], {
-    type: 'image/svg+xml;charset=utf-8',
-  });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-export function downloadPngFile(svgMarkup, filename = 'kong-qr.png', size = 1024) {
+export function downloadPngFile(svgMarkup, filename = 'kong-qr.png', widthPx = 1024, aspectRatio = 1) {
   return new Promise((resolve, reject) => {
     const svgBlob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
     const url = URL.createObjectURL(svgBlob);
@@ -213,10 +325,10 @@ export function downloadPngFile(svgMarkup, filename = 'kong-qr.png', size = 1024
     img.onload = () => {
       try {
         const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
+        canvas.width = widthPx;
+        canvas.height = Math.round(widthPx * aspectRatio);
         const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, size, size);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         URL.revokeObjectURL(url);
 
         canvas.toBlob((pngBlob) => {

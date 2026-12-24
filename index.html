@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kong QR — Minimal QR Code Studio</title>
+    <title>KongPoramate’s QR Code Generator</title>
     <meta
       name="description"
-      content="Create and scan QR codes with a refined, minimal Apple-inspired dark interface. Supports URLs, WiFi, Email, Phone, and Contact cards."
+      content="Create customized URL QR codes and scan QR codes with a minimal Apple-inspired dark interface. Export high-resolution PNG images."
     />
     <link
       rel="icon"
@@ -35,7 +35,7 @@
               <rect x="14.1" y="14.1" width="2.4" height="2.4" rx="0.6" fill="currentColor" />
             </svg>
           </span>
-          <span class="brand-title">Kong QR</span>
+          <span class="brand-title">KongPoramate’s QR Code Generator</span>
         </div>
 
         <nav class="main-segment" role="tablist" aria-label="Primary mode">
@@ -71,284 +71,232 @@
       <!-- Quiet Hero Title -->
       <div class="hero-intro">
         <h1 class="hero-heading" data-i18n="heroTitle">QR Code Studio</h1>
-        <p class="hero-sub" data-i18n="heroSub">Designed for clarity. Instant creation and scanning.</p>
+        <p class="hero-sub" data-i18n="heroSub">Turn any URL into a refined, custom QR code.</p>
       </div>
 
       <!-- Main Stage -->
       <main class="stage">
-        <!-- CREATE PANEL -->
+        <!-- CREATE PANEL (URL ONLY) -->
         <section
           id="panel-create"
           class="studio-grid"
           role="tabpanel"
           aria-labelledby="tab-create"
         >
-          <!-- Left Glass Card: Controls -->
+          <!-- Left Glass Card: URL + Deep Customization Inspector -->
           <div class="glass-card controls-card">
-            <!-- Template Segmented Control -->
-            <div class="template-segment" role="tablist" aria-label="QR content template">
-              <button
-                id="tpl-link"
-                class="tpl-btn is-active"
-                type="button"
-                role="tab"
-                data-template="link"
-                aria-selected="true"
-                data-i18n="tplLink"
-              >
-                URL
-              </button>
-              <button
-                id="tpl-wifi"
-                class="tpl-btn"
-                type="button"
-                role="tab"
-                data-template="wifi"
-                aria-selected="false"
-                data-i18n="tplWifi"
-              >
-                WiFi
-              </button>
-              <button
-                id="tpl-email"
-                class="tpl-btn"
-                type="button"
-                role="tab"
-                data-template="email"
-                aria-selected="false"
-                data-i18n="tplEmail"
-              >
-                Email
-              </button>
-              <button
-                id="tpl-phone"
-                class="tpl-btn"
-                type="button"
-                role="tab"
-                data-template="phone"
-                aria-selected="false"
-                data-i18n="tplPhone"
-              >
-                Phone
-              </button>
-              <button
-                id="tpl-contact"
-                class="tpl-btn"
-                type="button"
-                role="tab"
-                data-template="contact"
-                aria-selected="false"
-                data-i18n="tplContact"
-              >
-                Contact
-              </button>
-            </div>
-
-            <!-- Template Forms -->
-            <div class="form-stack">
-              <!-- URL / Text -->
-              <div id="form-link" class="form-panel">
-                <label class="field-label" for="qr-text-input" data-i18n="lblDestination">
-                  Link or Text
-                </label>
-                <textarea
-                  id="qr-text-input"
-                  class="apple-textarea"
-                  rows="3"
-                  placeholder="https://example.com"
-                  spellcheck="false"
-                >https://kong-qr.vercel.app</textarea>
+            <!-- URL Only Input -->
+            <div class="field-group">
+              <div class="label-row-between">
+                <label class="field-label" for="qr-url-input" data-i18n="lblUrl">Website URL</label>
+                <span id="url-status-badge" class="url-badge is-valid" data-i18n="urlValid">Valid URL</span>
               </div>
-
-              <!-- WiFi -->
-              <div id="form-wifi" class="form-panel is-hidden">
-                <div class="field-grid">
-                  <div class="field-group">
-                    <label class="field-label" for="wifi-ssid" data-i18n="lblSsid">Network Name</label>
-                    <input id="wifi-ssid" class="apple-input" type="text" placeholder="Studio Wi-Fi" autocomplete="off" />
-                  </div>
-                  <div class="field-group">
-                    <label class="field-label" for="wifi-password" data-i18n="lblPassword">Password</label>
-                    <div class="input-action-wrap">
-                      <input
-                        id="wifi-password"
-                        class="apple-input"
-                        type="password"
-                        placeholder="Password"
-                        autocomplete="off"
-                      />
-                      <button id="wifi-toggle-pass" class="inline-text-btn" type="button" data-i18n="btnShow">
-                        Show
-                      </button>
-                    </div>
-                  </div>
-                </div>
-                <div class="inline-row-between">
-                  <div class="mini-segment" role="group" aria-label="WiFi security">
-                    <button type="button" class="mini-seg-btn is-active" data-security="WPA">WPA/WPA2</button>
-                    <button type="button" class="mini-seg-btn" data-security="WEP">WEP</button>
-                    <button type="button" class="mini-seg-btn" data-security="nopass" data-i18n="secOpen">Open</button>
-                  </div>
-                  <label class="apple-switch">
-                    <input id="wifi-hidden" type="checkbox" />
-                    <span class="switch-track" aria-hidden="true"></span>
-                    <span class="switch-label" data-i18n="lblHidden">Hidden</span>
-                  </label>
-                </div>
-              </div>
-
-              <!-- Email -->
-              <div id="form-email" class="form-panel is-hidden">
-                <div class="field-grid">
-                  <div class="field-group">
-                    <label class="field-label" for="email-to" data-i18n="lblEmailTo">To</label>
-                    <input id="email-to" class="apple-input" type="email" placeholder="hello@example.com" autocomplete="off" />
-                  </div>
-                  <div class="field-group">
-                    <label class="field-label" for="email-subject" data-i18n="lblSubject">Subject</label>
-                    <input id="email-subject" class="apple-input" type="text" placeholder="Hello" autocomplete="off" />
-                  </div>
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="email-body" data-i18n="lblMessage">Message</label>
-                  <textarea id="email-body" class="apple-textarea" rows="2" placeholder="Optional message"></textarea>
-                </div>
-              </div>
-
-              <!-- Phone -->
-              <div id="form-phone" class="form-panel is-hidden">
-                <div class="field-group">
-                  <label class="field-label" for="phone-number" data-i18n="lblPhone">Phone Number</label>
-                  <input id="phone-number" class="apple-input" type="tel" placeholder="+66 81 234 5678" autocomplete="off" />
-                </div>
-              </div>
-
-              <!-- Contact -->
-              <div id="form-contact" class="form-panel is-hidden">
-                <div class="field-grid">
-                  <div class="field-group">
-                    <label class="field-label" for="contact-name" data-i18n="lblFullName">Full Name</label>
-                    <input id="contact-name" class="apple-input" type="text" placeholder="Poramate Kong" autocomplete="off" />
-                  </div>
-                  <div class="field-group">
-                    <label class="field-label" for="contact-org" data-i18n="lblCompany">Company</label>
-                    <input id="contact-org" class="apple-input" type="text" placeholder="Kong Studio" autocomplete="off" />
-                  </div>
-                  <div class="field-group">
-                    <label class="field-label" for="contact-phone" data-i18n="lblPhone">Phone</label>
-                    <input id="contact-phone" class="apple-input" type="tel" placeholder="+66 81 234 5678" autocomplete="off" />
-                  </div>
-                  <div class="field-group">
-                    <label class="field-label" for="contact-email" data-i18n="lblEmail">Email</label>
-                    <input id="contact-email" class="apple-input" type="email" placeholder="name@example.com" autocomplete="off" />
-                  </div>
-                </div>
-              </div>
+              <input
+                id="qr-url-input"
+                class="apple-input"
+                type="url"
+                value="https://kong-qr.vercel.app"
+                placeholder="https://example.com"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <p id="url-error-hint" class="field-hint is-hidden" role="alert" data-i18n="urlInvalidHint">
+                Please enter a valid URL starting with https:// or http://
+              </p>
             </div>
 
             <div class="hairline"></div>
 
-            <!-- Appearance Controls -->
-            <div class="appearance-block">
-              <div class="appearance-row">
-                <span class="field-label" data-i18n="lblFinish">Finish</span>
-                <div class="finish-controls">
-                  <div class="swatch-group" role="group" aria-label="Color finishes">
-                    <button
-                      id="fin-porcelain"
-                      class="finish-dot is-active"
-                      type="button"
-                      data-finish="porcelain"
-                      title="Porcelain — Black on White"
-                      aria-label="Porcelain finish"
-                    >
-                      <span class="fd-inner" style="background: linear-gradient(135deg, #1d1d1f 50%, #ffffff 50%)"></span>
-                    </button>
-                    <button
-                      id="fin-midnight"
-                      class="finish-dot"
-                      type="button"
-                      data-finish="midnight"
-                      title="Midnight — White on Black"
-                      aria-label="Midnight finish"
-                    >
-                      <span class="fd-inner" style="background: linear-gradient(135deg, #f5f5f7 50%, #111113 50%)"></span>
-                    </button>
-                    <button
-                      id="fin-titanium"
-                      class="finish-dot"
-                      type="button"
-                      data-finish="titanium"
-                      title="Titanium — Silver on Graphite"
-                      aria-label="Titanium finish"
-                    >
-                      <span class="fd-inner" style="background: linear-gradient(135deg, #e5e5ea 50%, #1c1c1e 50%)"></span>
-                    </button>
-                    <button
-                      id="fin-sapphire"
-                      class="finish-dot"
-                      type="button"
-                      data-finish="sapphire"
-                      title="Sapphire — Blue on White"
-                      aria-label="Sapphire finish"
-                    >
-                      <span class="fd-inner" style="background: linear-gradient(135deg, #0071e3 50%, #ffffff 50%)"></span>
-                    </button>
-                  </div>
+            <!-- Customization Inspector Tabs -->
+            <div class="inspector-segment" role="tablist" aria-label="Customization section">
+              <button
+                id="cust-tab-style"
+                class="tpl-btn is-active"
+                type="button"
+                role="tab"
+                data-cust-tab="style"
+                aria-selected="true"
+                data-i18n="tabStyle"
+              >
+                Style &amp; Color
+              </button>
+              <button
+                id="cust-tab-details"
+                class="tpl-btn"
+                type="button"
+                role="tab"
+                data-cust-tab="details"
+                aria-selected="false"
+                data-i18n="tabDetails"
+              >
+                Logo, Frame &amp; Quality
+              </button>
+            </div>
 
-                  <div class="custom-wells">
-                    <label class="color-well" for="color-fg" title="Foreground color">
-                      <input id="color-fg" type="color" value="#1d1d1f" />
-                      <span id="preview-fg" class="well-swatch" style="background: #1d1d1f"></span>
-                      <span class="well-label" data-i18n="lblFg">Ink</span>
-                    </label>
-                    <label class="color-well" for="color-bg" title="Background color">
-                      <input id="color-bg" type="color" value="#ffffff" />
-                      <span id="preview-bg" class="well-swatch" style="background: #ffffff"></span>
-                      <span class="well-label" data-i18n="lblBg">Surface</span>
-                    </label>
-                  </div>
+            <!-- Inspector Pane 1: Style & Color -->
+            <div id="cust-pane-style" class="appearance-block">
+              <!-- Finishes -->
+              <div class="appearance-row">
+                <span class="field-label" data-i18n="lblFinish">Presets</span>
+                <div class="swatch-group" role="group" aria-label="Color presets">
+                  <button
+                    id="fin-porcelain"
+                    class="finish-dot is-active"
+                    type="button"
+                    data-finish="porcelain"
+                    title="Porcelain — Black on White"
+                    aria-label="Porcelain preset"
+                  >
+                    <span class="fd-inner" style="background: linear-gradient(135deg, #1d1d1f 50%, #ffffff 50%)"></span>
+                  </button>
+                  <button
+                    id="fin-midnight"
+                    class="finish-dot"
+                    type="button"
+                    data-finish="midnight"
+                    title="Midnight — White on Black"
+                    aria-label="Midnight preset"
+                  >
+                    <span class="fd-inner" style="background: linear-gradient(135deg, #f5f5f7 50%, #111113 50%)"></span>
+                  </button>
+                  <button
+                    id="fin-titanium"
+                    class="finish-dot"
+                    type="button"
+                    data-finish="titanium"
+                    title="Titanium — Silver on Graphite"
+                    aria-label="Titanium preset"
+                  >
+                    <span class="fd-inner" style="background: linear-gradient(135deg, #e5e5ea 50%, #1c1c1e 50%)"></span>
+                  </button>
+                  <button
+                    id="fin-sapphire"
+                    class="finish-dot"
+                    type="button"
+                    data-finish="sapphire"
+                    title="Sapphire — Apple Blue on White"
+                    aria-label="Sapphire preset"
+                  >
+                    <span class="fd-inner" style="background: linear-gradient(135deg, #0071e3 50%, #ffffff 50%)"></span>
+                  </button>
+                  <button
+                    id="fin-aurora"
+                    class="finish-dot"
+                    type="button"
+                    data-finish="aurora"
+                    title="Aurora — Blue Cyan Gradient on Dark"
+                    aria-label="Aurora gradient preset"
+                  >
+                    <span class="fd-inner" style="background: linear-gradient(135deg, #2997ff 0%, #30d158 100%)"></span>
+                  </button>
+                  <button
+                    id="fin-sunset"
+                    class="finish-dot"
+                    type="button"
+                    data-finish="sunset"
+                    title="Sunset — Warm Coral Gold Gradient"
+                    aria-label="Sunset gradient preset"
+                  >
+                    <span class="fd-inner" style="background: linear-gradient(135deg, #ff375f 0%, #ff9f0a 100%)"></span>
+                  </button>
                 </div>
               </div>
 
+              <!-- Color Mode: Solid vs Gradient -->
               <div class="appearance-row">
-                <span class="field-label" data-i18n="lblStyle">Style</span>
-                <div class="mini-segment" role="group" aria-label="QR dot style">
+                <span class="field-label" data-i18n="lblColorMode">Fill</span>
+                <div class="mini-segment" role="group" aria-label="Color fill mode">
                   <button
-                    id="style-square"
+                    id="fill-solid"
                     class="mini-seg-btn is-active"
                     type="button"
-                    data-dot-style="square"
+                    data-fill-mode="solid"
                     aria-pressed="true"
-                    data-i18n="stSquare"
+                    data-i18n="fillSolid"
                   >
-                    Square
+                    Solid
                   </button>
                   <button
-                    id="style-rounded"
+                    id="fill-gradient"
                     class="mini-seg-btn"
                     type="button"
-                    data-dot-style="rounded"
+                    data-fill-mode="gradient"
                     aria-pressed="false"
-                    data-i18n="stRounded"
+                    data-i18n="fillGradient"
                   >
-                    Rounded
-                  </button>
-                  <button
-                    id="style-dots"
-                    class="mini-seg-btn"
-                    type="button"
-                    data-dot-style="dots"
-                    aria-pressed="false"
-                    data-i18n="stDots"
-                  >
-                    Dots
+                    Gradient
                   </button>
                 </div>
               </div>
 
+              <!-- Color Wells -->
               <div class="appearance-row">
-                <span class="field-label" data-i18n="lblLogo">Logo</span>
+                <span class="field-label" data-i18n="lblColors">Colors</span>
+                <div class="custom-wells">
+                  <label class="color-well" for="color-fg">
+                    <input id="color-fg" type="color" value="#1d1d1f" />
+                    <span id="preview-fg" class="well-swatch" style="background: #1d1d1f"></span>
+                    <span class="well-label" data-i18n="lblFg">Ink</span>
+                  </label>
+                  <label id="well-grad-wrap" class="color-well is-hidden" for="color-fg2">
+                    <input id="color-fg2" type="color" value="#2997ff" />
+                    <span id="preview-fg2" class="well-swatch" style="background: #2997ff"></span>
+                    <span class="well-label" data-i18n="lblFg2">End</span>
+                  </label>
+                  <label class="color-well" for="color-bg">
+                    <input id="color-bg" type="color" value="#ffffff" />
+                    <span id="preview-bg" class="well-swatch" style="background: #ffffff"></span>
+                    <span class="well-label" data-i18n="lblBg">Surface</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Gradient Angle (shown only in gradient mode) -->
+              <div id="row-grad-angle" class="appearance-row is-hidden">
+                <span class="field-label" data-i18n="lblAngle">Direction</span>
+                <div class="mini-segment" role="group" aria-label="Gradient direction">
+                  <button type="button" class="mini-seg-btn" data-angle="0">0&deg;</button>
+                  <button type="button" class="mini-seg-btn is-active" data-angle="45">45&deg;</button>
+                  <button type="button" class="mini-seg-btn" data-angle="90">90&deg;</button>
+                  <button type="button" class="mini-seg-btn" data-angle="135">135&deg;</button>
+                </div>
+              </div>
+
+              <!-- Module Pattern -->
+              <div class="appearance-row">
+                <span class="field-label" data-i18n="lblPattern">Dots</span>
+                <div class="mini-segment seg-wrap" role="group" aria-label="QR dot pattern">
+                  <button id="style-square" class="mini-seg-btn is-active" type="button" data-dot-style="square" aria-pressed="true" data-i18n="stSquare">Square</button>
+                  <button id="style-rounded" class="mini-seg-btn" type="button" data-dot-style="rounded" aria-pressed="false" data-i18n="stRounded">Rounded</button>
+                  <button id="style-dots" class="mini-seg-btn" type="button" data-dot-style="dots" aria-pressed="false" data-i18n="stDots">Dots</button>
+                  <button id="style-classy" class="mini-seg-btn" type="button" data-dot-style="classy" aria-pressed="false" data-i18n="stClassy">Classy</button>
+                  <button id="style-extra-rounded" class="mini-seg-btn" type="button" data-dot-style="extra-rounded" aria-pressed="false" data-i18n="stFluid">Fluid</button>
+                </div>
+              </div>
+
+              <!-- Corner Eye Style & Optional Eye Accent -->
+              <div class="appearance-row">
+                <span class="field-label" data-i18n="lblEyes">Corners</span>
+                <div class="finish-controls">
+                  <div class="mini-segment" role="group" aria-label="Corner eye style">
+                    <button id="eye-square" class="mini-seg-btn is-active" type="button" data-eye-style="square" aria-pressed="true" data-i18n="stSquare">Square</button>
+                    <button id="eye-rounded" class="mini-seg-btn" type="button" data-eye-style="rounded" aria-pressed="false" data-i18n="stRounded">Rounded</button>
+                    <button id="eye-dot" class="mini-seg-btn" type="button" data-eye-style="dot" aria-pressed="false" data-i18n="stDots">Dots</button>
+                  </div>
+                  <label class="color-well" for="color-eye" title="Custom corner eye color">
+                    <input id="color-eye" type="color" value="#1d1d1f" />
+                    <span id="preview-eye" class="well-swatch" style="background: #1d1d1f"></span>
+                    <span class="well-label" data-i18n="lblEyeColor">Eye</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inspector Pane 2: Logo, Frame & Quality -->
+            <div id="cust-pane-details" class="appearance-block is-hidden">
+              <!-- Center Logo -->
+              <div class="appearance-row">
+                <span class="field-label" data-i18n="lblLogo">Center Logo</span>
                 <div class="logo-row">
                   <input id="logo-file-input" type="file" accept="image/*" hidden />
                   <div id="logo-chip" class="logo-chip is-hidden">
@@ -363,27 +311,84 @@
                   </button>
                 </div>
               </div>
+
+              <!-- Logo Size Slider -->
+              <div id="row-logo-size" class="slider-row is-hidden">
+                <div class="label-row-between">
+                  <span class="field-label" data-i18n="lblLogoSize">Logo Size</span>
+                  <span id="val-logo-size" class="slider-val">22%</span>
+                </div>
+                <input id="range-logo-size" class="apple-slider" type="range" min="16" max="28" step="1" value="22" />
+              </div>
+
+              <!-- Bottom Caption Frame -->
+              <div class="field-group">
+                <div class="label-row-between">
+                  <label class="field-label" for="qr-caption-input" data-i18n="lblCaption">Bottom Label (Optional)</label>
+                  <span class="field-mini-note" data-i18n="captionNote">Included in PNG</span>
+                </div>
+                <input
+                  id="qr-caption-input"
+                  class="apple-input compact-input"
+                  type="text"
+                  maxlength="28"
+                  placeholder="SCAN ME"
+                  autocomplete="off"
+                />
+              </div>
+
+              <!-- Quiet Zone / Margin Slider -->
+              <div class="slider-row">
+                <div class="label-row-between">
+                  <span class="field-label" data-i18n="lblMargin">Padding</span>
+                  <span id="val-margin" class="slider-val">3</span>
+                </div>
+                <input id="range-margin" class="apple-slider" type="range" min="1" max="6" step="1" value="3" />
+              </div>
+
+              <!-- Error Correction -->
+              <div class="appearance-row">
+                <span class="field-label" data-i18n="lblEc">Correction</span>
+                <div class="mini-segment" role="group" aria-label="Error correction level">
+                  <button type="button" class="mini-seg-btn" data-ec="L">L (7%)</button>
+                  <button type="button" class="mini-seg-btn is-active" data-ec="M">M (15%)</button>
+                  <button type="button" class="mini-seg-btn" data-ec="Q">Q (25%)</button>
+                  <button type="button" class="mini-seg-btn" data-ec="H">H (30%)</button>
+                </div>
+              </div>
+
+              <!-- PNG Export Resolution -->
+              <div class="appearance-row">
+                <span class="field-label" data-i18n="lblExportSize">PNG Size</span>
+                <div class="mini-segment" role="group" aria-label="PNG export resolution">
+                  <button type="button" class="mini-seg-btn" data-png-size="512">512px</button>
+                  <button type="button" class="mini-seg-btn is-active" data-png-size="1024">1024px</button>
+                  <button type="button" class="mini-seg-btn" data-png-size="2048">2048px</button>
+                  <button type="button" class="mini-seg-btn" data-png-size="4096">4096px</button>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- Right Glass Card: QR Pedestal -->
+          <!-- Right Glass Card: QR Pedestal & PNG Download Only -->
           <div class="glass-card showcase-card">
-            <div class="qr-pedestal">
+            <div id="qr-pedestal" class="qr-pedestal">
               <div id="qr-preview-canvas" class="qr-render" aria-label="Live QR code preview"></div>
+              <div id="qr-invalid-overlay" class="qr-invalid-state is-hidden">
+                <p class="empty-title" data-i18n="invalidQrTitle">Enter a valid URL</p>
+                <p class="empty-sub">https://example.com</p>
+              </div>
             </div>
 
             <div class="showcase-caption">
-              <span id="preview-type-tag" class="caption-badge">URL</span>
+              <span id="preview-domain-tag" class="caption-badge">kong-qr.vercel.app</span>
               <span class="caption-dot" aria-hidden="true">&middot;</span>
-              <span id="preview-ec-tag" class="caption-note">1024px &middot; Level M</span>
+              <span id="preview-ec-tag" class="caption-note">PNG 1024px &middot; EC M</span>
             </div>
 
             <div class="cta-row">
               <button id="btn-download-png" class="apple-primary-btn" type="button" data-i18n="btnPng">
                 Download PNG
-              </button>
-              <button id="btn-download-svg" class="apple-secondary-btn" type="button" data-i18n="btnSvg">
-                SVG
               </button>
             </div>
           </div>
@@ -398,7 +403,7 @@
         >
           <!-- Left Glass Card: Scanner Input -->
           <div class="glass-card controls-card">
-            <div class="template-segment scan-source-seg" role="tablist" aria-label="Scan source">
+            <div class="inspector-segment" role="tablist" aria-label="Scan source">
               <button
                 id="scan-mode-upload"
                 class="tpl-btn is-active"
@@ -440,7 +445,7 @@
                     </svg>
                   </span>
                   <p class="empty-title" data-i18n="dropTitle">Drop an image or click to browse</p>
-                  <p class="empty-sub" data-i18n="dropSub">PNG, JPG, WebP, SVG &middot; Paste with Ctrl+V</p>
+                  <p class="empty-sub" data-i18n="dropSub">PNG, JPG, WebP &middot; Paste with Ctrl+V</p>
                 </div>
                 <canvas id="upload-preview-canvas" class="preview-canvas is-hidden"></canvas>
               </div>
@@ -503,7 +508,7 @@
             <div class="result-surface">
               <div id="result-empty" class="empty-state">
                 <p class="empty-title" data-i18n="resEmptyTitle">Waiting for a QR code</p>
-                <p class="empty-sub" data-i18n="resEmptySub">Links, Wi-Fi, contacts, and text appear here</p>
+                <p class="empty-sub" data-i18n="resEmptySub">Scanned links or content will appear here</p>
               </div>
 
               <div id="result-content" class="result-content is-hidden">
