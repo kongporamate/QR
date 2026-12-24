@@ -1,10 +1,10 @@
 import QRCode from 'qrcode';
 
-export const QUICK_THEMES = {
-  'mono-dark': { fg: '#ffffff', bg: '#0a0a0a' },
-  'mono-light': { fg: '#0a0a0a', bg: '#ffffff' },
-  'cyan-dark': { fg: '#38bdf8', bg: '#0a0a0a' },
-  'amber-dark': { fg: '#f59e0b', bg: '#0a0a0a' },
+export const PALETTES = {
+  'white-black': { fg: '#ffffff', bg: '#060606' },
+  'black-white': { fg: '#060606', bg: '#ffffff' },
+  'silver-dark': { fg: '#d4d4d8', bg: '#141416' },
+  'bone-ink': { fg: '#f5f0e6', bg: '#0a0a09' },
 };
 
 function escapeXml(str) {
@@ -27,6 +27,30 @@ export function buildWifiPayload({ ssid, password, security, hidden }) {
   return `WIFI:T:${sec};S:${cleanSsid};P:${cleanPass};H:${hiddenFlag};;`;
 }
 
+export function buildEmailPayload({ to, subject, body }) {
+  const cleanTo = String(to || '').trim();
+  const params = new URLSearchParams();
+  if (subject && subject.trim()) params.set('subject', subject.trim());
+  if (body && body.trim()) params.set('body', body.trim());
+  const qs = params.toString();
+  return `mailto:${cleanTo}${qs ? `?${qs}` : ''}`;
+}
+
+export function buildPhonePayload(phone) {
+  const cleaned = String(phone || '').replace(/[^\d+]/g, '');
+  return cleaned ? `tel:${cleaned}` : 'tel:+66812345678';
+}
+
+export function buildContactPayload({ name, org, phone, email }) {
+  const cleanName = String(name || '').trim() || 'Contact';
+  const lines = ['BEGIN:VCARD', 'VERSION:3.0', `FN:${cleanName}`];
+  if (org && org.trim()) lines.push(`ORG:${org.trim()}`);
+  if (phone && phone.trim()) lines.push(`TEL;TYPE=CELL:${phone.trim()}`);
+  if (email && email.trim()) lines.push(`EMAIL:${email.trim()}`);
+  lines.push('END:VCARD');
+  return lines.join('\n');
+}
+
 function isFinderModule(row, col, count) {
   return (
     (row < 7 && col < 7) ||
@@ -45,10 +69,23 @@ function buildSquareFinder(x, y, cell, color) {
   return `<path d="${outerPath} ${holePath}" fill="${color}" fill-rule="evenodd" />${innerRect}`;
 }
 
+function buildChamferedSquare(x, y, size, cut) {
+  // Architectural 45-degree chamfer on top-left & bottom-right corners (still 100% straight lines, zero curves)
+  return [
+    `M${(x + cut).toFixed(2)},${y.toFixed(2)}`,
+    `L${(x + size).toFixed(2)},${y.toFixed(2)}`,
+    `L${(x + size).toFixed(2)},${(y + size - cut).toFixed(2)}`,
+    `L${(x + size - cut).toFixed(2)},${(y + size).toFixed(2)}`,
+    `L${x.toFixed(2)},${(y + size).toFixed(2)}`,
+    `L${x.toFixed(2)},${(y + cut).toFixed(2)}`,
+    'Z',
+  ].join(' ');
+}
+
 export function generateQrSvg({
   text,
   fgColor = '#ffffff',
-  bgColor = '#0a0a0a',
+  bgColor = '#060606',
   dotStyle = 'square',
   logoDataUrl = null,
 }) {
@@ -73,7 +110,6 @@ export function generateQrSvg({
 
   const parts = [];
 
-  // Crisp 90-degree square finder eyes
   const finders = [
     [0, 0],
     [0, count - 7],
@@ -83,7 +119,6 @@ export function generateQrSvg({
     parts.push(buildSquareFinder(offset + fc * cell, offset + fr * cell, cell, fill));
   }
 
-  // Data modules
   for (let r = 0; r < count; r += 1) {
     for (let c = 0; c < count; c += 1) {
       if (!qr.modules.get(r, c)) continue;
@@ -96,8 +131,13 @@ export function generateQrSvg({
       if (dotStyle === 'dots') {
         const cx = x + cell / 2;
         const cy = y + cell / 2;
-        const rad = cell * 0.42;
+        const rad = cell * 0.41;
         parts.push(`<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${rad.toFixed(2)}" fill="${fill}" />`);
+      } else if (dotStyle === 'classy') {
+        const inset = cell * 0.05;
+        const size = cell - inset * 2;
+        const cut = size * 0.34;
+        parts.push(`<path d="${buildChamferedSquare(x + inset, y + inset, size, cut)}" fill="${fill}" />`);
       } else {
         const size = cell + 0.6;
         parts.push(
@@ -107,7 +147,6 @@ export function generateQrSvg({
     }
   }
 
-  // Sharp square center logo cutout
   let logoLayer = '';
   if (logoDataUrl) {
     const padX = offset + logoStart * cell;

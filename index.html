@@ -3,378 +3,420 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KONG QR — Minimal QR Code Maker &amp; Scanner</title>
+    <title>KONG QR — Minimal QR Studio</title>
     <meta
       name="description"
-      content="Minimal dark-theme QR code generator and scanner with crisp square geometry. Create QR codes for links, text, and WiFi, or scan via camera and image upload."
+      content="Ultra-minimal dark-theme QR code studio. Generate QR codes for links, WiFi, email, phone, and contacts, or scan QR codes via image upload and camera."
     />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Crect x='4' y='4' width='10' height='10' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Crect x='7.5' y='7.5' width='3' height='3' fill='%23ffffff'/%3E%3Crect x='18' y='4' width='10' height='10' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Crect x='21.5' y='7.5' width='3' height='3' fill='%23ffffff'/%3E%3Crect x='4' y='18' width='10' height='10' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Crect x='7.5' y='21.5' width='3' height='3' fill='%23ffffff'/%3E%3Crect x='18' y='18' width='4' height='4' fill='%23ffffff'/%3E%3Crect x='24' y='24' width='4' height='4' fill='%23ffffff'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23060606'/%3E%3Crect x='4' y='4' width='10' height='10' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3Crect x='7.5' y='7.5' width='3' height='3' fill='%23ffffff'/%3E%3Crect x='18' y='4' width='10' height='10' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3Crect x='21.5' y='7.5' width='3' height='3' fill='%23ffffff'/%3E%3Crect x='4' y='18' width='10' height='10' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3Crect x='7.5' y='21.5' width='3' height='3' fill='%23ffffff'/%3E%3Crect x='18' y='18' width='4' height='4' fill='%23ffffff'/%3E%3Crect x='24' y='24' width='4' height='4' fill='%23ffffff'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <div class="page">
-      <!-- Top Structural Header -->
-      <header class="site-header">
-        <div class="brand">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <rect x="1" y="1" width="7" height="7" stroke="currentColor" stroke-width="2" />
-              <rect x="3.5" y="3.5" width="2" height="2" fill="currentColor" />
-              <rect x="12" y="1" width="7" height="7" stroke="currentColor" stroke-width="2" />
-              <rect x="14.5" y="3.5" width="2" height="2" fill="currentColor" />
-              <rect x="1" y="12" width="7" height="7" stroke="currentColor" stroke-width="2" />
-              <rect x="3.5" y="14.5" width="2" height="2" fill="currentColor" />
-              <rect x="12" y="12" width="3" height="3" fill="currentColor" />
-              <rect x="16" y="16" width="3" height="3" fill="currentColor" />
-            </svg>
-          </span>
-          <h1 class="brand-title">KONG QR</h1>
-        </div>
+    <div class="studio-layout">
+      <!-- LEFT 50%: CONTROLS PANE -->
+      <aside class="studio-left">
+        <header class="studio-bar">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <rect x="0.75" y="0.75" width="5.5" height="5.5" stroke="currentColor" stroke-width="1.5" />
+                <rect x="9.75" y="0.75" width="5.5" height="5.5" stroke="currentColor" stroke-width="1.5" />
+                <rect x="0.75" y="9.75" width="5.5" height="5.5" stroke="currentColor" stroke-width="1.5" />
+                <rect x="10" y="10" width="2.5" height="2.5" fill="currentColor" />
+                <rect x="13" y="13" width="2.5" height="2.5" fill="currentColor" />
+              </svg>
+            </span>
+            <h1 class="brand-name">KONG QR</h1>
+          </div>
 
-        <nav class="main-nav" role="tablist" aria-label="Mode">
-          <button
-            id="tab-create"
-            class="nav-tab is-active"
-            type="button"
-            role="tab"
-            aria-selected="true"
-            aria-controls="panel-create"
-          >
-            Create
-          </button>
-          <button
-            id="tab-scan"
-            class="nav-tab"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-controls="panel-scan"
-          >
-            Scan
-          </button>
-        </nav>
-      </header>
+          <nav class="mode-switch" role="tablist" aria-label="Workspace mode">
+            <button
+              id="tab-create"
+              class="mode-tab is-active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="left-create right-create"
+            >
+              Create
+            </button>
+            <button
+              id="tab-scan"
+              class="mode-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="left-scan right-scan"
+            >
+              Scan
+            </button>
+          </nav>
+        </header>
 
-      <!-- Main Workspace -->
-      <main class="workspace">
-        <!-- CREATE PANEL -->
-        <section
-          id="panel-create"
-          class="split-grid"
-          role="tabpanel"
-          aria-labelledby="tab-create"
-        >
-          <!-- Left: Controls -->
-          <div class="pane pane-controls">
-            <!-- Type Switch -->
-            <div class="field-block">
-              <span class="field-label">Content</span>
-              <div class="btn-group" role="tablist" aria-label="Content type">
-                <button
-                  id="mode-link"
-                  class="sq-tab is-active"
-                  type="button"
-                  role="tab"
-                  aria-selected="true"
-                >
-                  URL / Text
-                </button>
-                <button
-                  id="mode-wifi"
-                  class="sq-tab"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                >
-                  WiFi
-                </button>
+        <!-- LEFT: CREATE CONTROLS -->
+        <div id="left-create" class="left-body" role="tabpanel" aria-labelledby="tab-create">
+          <div class="left-inner">
+            <!-- Template Navigation -->
+            <div class="template-bar" role="tablist" aria-label="QR template">
+              <button
+                id="tpl-link"
+                class="tpl-tab is-active"
+                type="button"
+                role="tab"
+                data-template="link"
+                aria-selected="true"
+              >
+                URL / Text
+              </button>
+              <button
+                id="tpl-wifi"
+                class="tpl-tab"
+                type="button"
+                role="tab"
+                data-template="wifi"
+                aria-selected="false"
+              >
+                WiFi
+              </button>
+              <button
+                id="tpl-email"
+                class="tpl-tab"
+                type="button"
+                role="tab"
+                data-template="email"
+                aria-selected="false"
+              >
+                Email
+              </button>
+              <button
+                id="tpl-phone"
+                class="tpl-tab"
+                type="button"
+                role="tab"
+                data-template="phone"
+                aria-selected="false"
+              >
+                Phone
+              </button>
+              <button
+                id="tpl-contact"
+                class="tpl-tab"
+                type="button"
+                role="tab"
+                data-template="contact"
+                aria-selected="false"
+              >
+                Contact
+              </button>
+            </div>
+
+            <!-- Template Forms -->
+            <div class="form-area">
+              <!-- URL / Text -->
+              <div id="form-link" class="form-panel">
+                <label class="zen-label" for="qr-text-input">Destination or text</label>
+                <textarea
+                  id="qr-text-input"
+                  class="zen-textarea"
+                  rows="3"
+                  placeholder="https://example.com or write any message"
+                  spellcheck="false"
+                >https://kong-qr.vercel.app</textarea>
               </div>
-            </div>
 
-            <!-- URL / Text Input -->
-            <div id="input-group-link" class="field-block">
-              <label class="field-label" for="qr-text-input">Text or URL</label>
-              <textarea
-                id="qr-text-input"
-                class="sq-textarea"
-                rows="3"
-                placeholder="https://example.com or any text"
-                spellcheck="false"
-              >https://kong-qr.vercel.app</textarea>
-            </div>
-
-            <!-- WiFi Inputs -->
-            <div id="input-group-wifi" class="field-block is-hidden">
-              <div class="stack-sm">
-                <div>
-                  <label class="field-label" for="wifi-ssid">Network Name (SSID)</label>
-                  <input
-                    id="wifi-ssid"
-                    class="sq-input"
-                    type="text"
-                    placeholder="Office_WiFi"
-                    autocomplete="off"
-                  />
-                </div>
-                <div>
-                  <label class="field-label" for="wifi-password">Password</label>
-                  <div class="password-row">
-                    <input
-                      id="wifi-password"
-                      class="sq-input"
-                      type="password"
-                      placeholder="Network password"
-                      autocomplete="off"
-                    />
-                    <button
-                      id="wifi-toggle-pass"
-                      class="sq-btn sq-btn-ghost"
-                      type="button"
-                    >
-                      Show
-                    </button>
+              <!-- WiFi -->
+              <div id="form-wifi" class="form-panel is-hidden">
+                <div class="field-grid-2">
+                  <div class="field-item">
+                    <label class="zen-label" for="wifi-ssid">Network (SSID)</label>
+                    <input id="wifi-ssid" class="zen-input" type="text" placeholder="Studio_5G" autocomplete="off" />
+                  </div>
+                  <div class="field-item">
+                    <label class="zen-label" for="wifi-password">Password</label>
+                    <div class="input-with-action">
+                      <input
+                        id="wifi-password"
+                        class="zen-input"
+                        type="password"
+                        placeholder="Password"
+                        autocomplete="off"
+                      />
+                      <button id="wifi-toggle-pass" class="inline-action" type="button">Show</button>
+                    </div>
                   </div>
                 </div>
-                <div class="wifi-options-row">
-                  <div class="btn-group btn-group-compact" role="group" aria-label="Security">
-                    <button type="button" class="sq-tab is-active" data-security="WPA">WPA</button>
-                    <button type="button" class="sq-tab" data-security="WEP">WEP</button>
-                    <button type="button" class="sq-tab" data-security="nopass">None</button>
+                <div class="sub-options-row">
+                  <div class="quiet-seg" role="group" aria-label="WiFi security">
+                    <button type="button" class="seg-item is-active" data-security="WPA">WPA</button>
+                    <button type="button" class="seg-item" data-security="WEP">WEP</button>
+                    <button type="button" class="seg-item" data-security="nopass">Open</button>
                   </div>
-                  <label class="sq-checkbox">
+                  <label class="zen-check">
                     <input id="wifi-hidden" type="checkbox" />
-                    <span>Hidden</span>
+                    <span>Hidden network</span>
                   </label>
                 </div>
               </div>
-            </div>
 
-            <!-- Colors -->
-            <div class="field-block">
-              <div class="label-row">
-                <span class="field-label">Colors</span>
-                <div class="quick-swatches" role="group" aria-label="Quick color themes">
-                  <button
-                    id="swatch-mono-dark"
-                    class="quick-swatch is-active"
-                    type="button"
-                    data-theme="mono-dark"
-                    title="White on Black"
-                    aria-label="White on Black"
-                  >
-                    <span class="qs-half" style="background: #ffffff"></span>
-                    <span class="qs-half" style="background: #0a0a0a"></span>
-                  </button>
-                  <button
-                    id="swatch-mono-light"
-                    class="quick-swatch"
-                    type="button"
-                    data-theme="mono-light"
-                    title="Black on White"
-                    aria-label="Black on White"
-                  >
-                    <span class="qs-half" style="background: #0a0a0a"></span>
-                    <span class="qs-half" style="background: #ffffff"></span>
-                  </button>
-                  <button
-                    id="swatch-cyan-dark"
-                    class="quick-swatch"
-                    type="button"
-                    data-theme="cyan-dark"
-                    title="Cyan on Black"
-                    aria-label="Cyan on Black"
-                  >
-                    <span class="qs-half" style="background: #38bdf8"></span>
-                    <span class="qs-half" style="background: #0a0a0a"></span>
-                  </button>
-                  <button
-                    id="swatch-amber-dark"
-                    class="quick-swatch"
-                    type="button"
-                    data-theme="amber-dark"
-                    title="Amber on Black"
-                    aria-label="Amber on Black"
-                  >
-                    <span class="qs-half" style="background: #f59e0b"></span>
-                    <span class="qs-half" style="background: #0a0a0a"></span>
-                  </button>
+              <!-- Email -->
+              <div id="form-email" class="form-panel is-hidden">
+                <div class="field-grid-2">
+                  <div class="field-item">
+                    <label class="zen-label" for="email-to">Recipient</label>
+                    <input id="email-to" class="zen-input" type="email" placeholder="hello@example.com" autocomplete="off" />
+                  </div>
+                  <div class="field-item">
+                    <label class="zen-label" for="email-subject">Subject</label>
+                    <input id="email-subject" class="zen-input" type="text" placeholder="Project inquiry" autocomplete="off" />
+                  </div>
+                </div>
+                <div class="field-item">
+                  <label class="zen-label" for="email-body">Message</label>
+                  <textarea id="email-body" class="zen-textarea" rows="2" placeholder="Optional message body"></textarea>
                 </div>
               </div>
 
-              <div class="color-grid">
-                <label class="color-box" for="color-fg">
-                  <input id="color-fg" type="color" value="#ffffff" />
-                  <span id="preview-fg" class="color-square" style="background: #ffffff"></span>
-                  <span class="color-meta">
-                    <span class="color-name">Foreground</span>
-                    <span id="hex-fg" class="color-hex">#FFFFFF</span>
-                  </span>
-                </label>
-
-                <label class="color-box" for="color-bg">
-                  <input id="color-bg" type="color" value="#0a0a0a" />
-                  <span id="preview-bg" class="color-square" style="background: #0a0a0a"></span>
-                  <span class="color-meta">
-                    <span class="color-name">Background</span>
-                    <span id="hex-bg" class="color-hex">#0A0A0A</span>
-                  </span>
-                </label>
-              </div>
-            </div>
-
-            <!-- Pattern & Logo Row -->
-            <div class="bottom-options-grid">
-              <div class="field-block">
-                <span class="field-label">Pattern</span>
-                <div class="btn-group" role="group" aria-label="QR module shape">
-                  <button
-                    id="style-square"
-                    class="sq-tab is-active"
-                    type="button"
-                    data-dot-style="square"
-                    aria-pressed="true"
-                  >
-                    Square
-                  </button>
-                  <button
-                    id="style-dots"
-                    class="sq-tab"
-                    type="button"
-                    data-dot-style="dots"
-                    aria-pressed="false"
-                  >
-                    Dots
-                  </button>
+              <!-- Phone -->
+              <div id="form-phone" class="form-panel is-hidden">
+                <div class="field-item">
+                  <label class="zen-label" for="phone-number">Phone number</label>
+                  <input
+                    id="phone-number"
+                    class="zen-input mono-input"
+                    type="tel"
+                    placeholder="+66 81 234 5678"
+                    autocomplete="off"
+                  />
                 </div>
               </div>
 
-              <div class="field-block">
-                <span class="field-label">Center Logo</span>
-                <input id="logo-file-input" type="file" accept="image/*" hidden />
-                <div class="logo-control">
-                  <button id="btn-add-logo" class="sq-btn sq-btn-secondary full-w" type="button">
-                    + Upload Logo
-                  </button>
-                  <button
-                    id="btn-remove-logo"
-                    class="sq-btn sq-btn-ghost is-hidden"
-                    type="button"
-                    aria-label="Remove logo"
-                    title="Remove logo"
-                  >
-                    Remove
-                  </button>
+              <!-- Contact (vCard) -->
+              <div id="form-contact" class="form-panel is-hidden">
+                <div class="field-grid-2">
+                  <div class="field-item">
+                    <label class="zen-label" for="contact-name">Full name</label>
+                    <input id="contact-name" class="zen-input" type="text" placeholder="Poramate Kong" autocomplete="off" />
+                  </div>
+                  <div class="field-item">
+                    <label class="zen-label" for="contact-org">Company</label>
+                    <input id="contact-org" class="zen-input" type="text" placeholder="Studio" autocomplete="off" />
+                  </div>
+                  <div class="field-item">
+                    <label class="zen-label" for="contact-phone">Phone</label>
+                    <input id="contact-phone" class="zen-input" type="tel" placeholder="+66 81 234 5678" autocomplete="off" />
+                  </div>
+                  <div class="field-item">
+                    <label class="zen-label" for="contact-email">Email</label>
+                    <input id="contact-email" class="zen-input" type="email" placeholder="name@example.com" autocomplete="off" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quiet Style Controls -->
+            <div class="style-section">
+              <div class="style-row">
+                <div class="style-col">
+                  <div class="label-inline">
+                    <span class="zen-label">Palette</span>
+                    <div class="swatch-strip" role="group" aria-label="Quick palettes">
+                      <button
+                        id="pal-white-black"
+                        class="mini-swatch is-active"
+                        type="button"
+                        data-palette="white-black"
+                        title="White on Black"
+                        aria-label="White on Black"
+                      >
+                        <span style="background: #ffffff"></span>
+                        <span style="background: #060606"></span>
+                      </button>
+                      <button
+                        id="pal-black-white"
+                        class="mini-swatch"
+                        type="button"
+                        data-palette="black-white"
+                        title="Black on White"
+                        aria-label="Black on White"
+                      >
+                        <span style="background: #060606"></span>
+                        <span style="background: #ffffff"></span>
+                      </button>
+                      <button
+                        id="pal-silver-dark"
+                        class="mini-swatch"
+                        type="button"
+                        data-palette="silver-dark"
+                        title="Silver on Charcoal"
+                        aria-label="Silver on Charcoal"
+                      >
+                        <span style="background: #d4d4d8"></span>
+                        <span style="background: #141416"></span>
+                      </button>
+                      <button
+                        id="pal-bone-ink"
+                        class="mini-swatch"
+                        type="button"
+                        data-palette="bone-ink"
+                        title="Warm Ivory on Black"
+                        aria-label="Warm Ivory on Black"
+                      >
+                        <span style="background: #f5f0e6"></span>
+                        <span style="background: #0a0a09"></span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="color-pair">
+                    <label class="color-field" for="color-fg">
+                      <input id="color-fg" type="color" value="#ffffff" />
+                      <span id="preview-fg" class="sq-chip" style="background: #ffffff"></span>
+                      <span class="cf-text">
+                        <span class="cf-k">FG</span>
+                        <span id="hex-fg" class="cf-v">#FFFFFF</span>
+                      </span>
+                    </label>
+                    <label class="color-field" for="color-bg">
+                      <input id="color-bg" type="color" value="#060606" />
+                      <span id="preview-bg" class="sq-chip" style="background: #060606"></span>
+                      <span class="cf-text">
+                        <span class="cf-k">BG</span>
+                        <span id="hex-bg" class="cf-v">#060606</span>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="style-row-2">
+                <div class="style-col">
+                  <span class="zen-label">Pattern</span>
+                  <div class="quiet-seg full-seg" role="group" aria-label="QR dot pattern">
+                    <button
+                      id="style-square"
+                      class="seg-item is-active"
+                      type="button"
+                      data-dot-style="square"
+                      aria-pressed="true"
+                    >
+                      Square
+                    </button>
+                    <button
+                      id="style-dots"
+                      class="seg-item"
+                      type="button"
+                      data-dot-style="dots"
+                      aria-pressed="false"
+                    >
+                      Dots
+                    </button>
+                    <button
+                      id="style-classy"
+                      class="seg-item"
+                      type="button"
+                      data-dot-style="classy"
+                      aria-pressed="false"
+                    >
+                      Sharp Cut
+                    </button>
+                  </div>
+                </div>
+
+                <div class="style-col">
+                  <span class="zen-label">Center Logo</span>
+                  <input id="logo-file-input" type="file" accept="image/*" hidden />
+                  <div class="logo-actions">
+                    <button id="btn-add-logo" class="zen-btn zen-btn-line" type="button">
+                      + Upload
+                    </button>
+                    <button
+                      id="btn-remove-logo"
+                      class="zen-btn zen-btn-mute is-hidden"
+                      type="button"
+                      aria-label="Remove logo"
+                    >
+                      Clear
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+        </div>
 
-          <!-- Right: Live Square QR Output -->
-          <div class="pane pane-output">
-            <div class="qr-box">
-              <div id="qr-preview-canvas" class="qr-canvas-wrap" aria-label="Generated QR code"></div>
-            </div>
-
-            <div class="output-meta">
-              <span id="preview-type-tag">URL</span>
-              <span id="preview-ec-tag">EC LEVEL M</span>
-            </div>
-
-            <div class="action-bar">
-              <button id="btn-download-png" class="sq-btn sq-btn-primary" type="button">
-                Download PNG
+        <!-- LEFT: SCAN CONTROLS -->
+        <div id="left-scan" class="left-body is-hidden" role="tabpanel" aria-labelledby="tab-scan">
+          <div class="left-inner">
+            <div class="template-bar" role="tablist" aria-label="Scanner source">
+              <button
+                id="scan-mode-upload"
+                class="tpl-tab is-active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+              >
+                Upload Image
               </button>
-              <button id="btn-download-svg" class="sq-btn sq-btn-secondary" type="button">
-                Download SVG
+              <button
+                id="scan-mode-camera"
+                class="tpl-tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+              >
+                Camera
               </button>
-            </div>
-          </div>
-        </section>
-
-        <!-- SCAN PANEL -->
-        <section
-          id="panel-scan"
-          class="split-grid is-hidden"
-          role="tabpanel"
-          aria-labelledby="tab-scan"
-        >
-          <!-- Left: Camera / Upload -->
-          <div class="pane pane-controls">
-            <div class="field-block">
-              <span class="field-label">Source</span>
-              <div class="btn-group" role="tablist" aria-label="Scan source">
-                <button
-                  id="scan-mode-upload"
-                  class="sq-tab is-active"
-                  type="button"
-                  role="tab"
-                  aria-selected="true"
-                >
-                  Upload Image
-                </button>
-                <button
-                  id="scan-mode-camera"
-                  class="sq-tab"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                >
-                  Camera
-                </button>
-              </div>
             </div>
 
             <!-- Upload Pane -->
-            <div id="scanner-upload-pane" class="scanner-block">
+            <div id="scanner-upload-pane" class="scan-pane">
               <input id="scan-file-input" type="file" accept="image/*" hidden />
               <div
                 id="scan-dropzone"
-                class="sq-dropzone"
+                class="zen-dropzone"
                 role="button"
                 tabindex="0"
-                aria-label="Upload or drop a QR code image"
+                aria-label="Drop or choose a QR image"
               >
-                <div id="upload-empty-state" class="empty-prompt">
-                  <span class="prompt-title">Drop QR image or click to select</span>
-                  <span class="prompt-sub">PNG, JPG, WebP, SVG &middot; Ctrl+V to paste</span>
+                <div id="upload-empty-state" class="zen-empty">
+                  <p class="zen-empty-title">Drop an image or click to browse</p>
+                  <p class="zen-empty-sub">PNG, JPG, WebP, SVG &middot; Ctrl+V to paste</p>
                 </div>
-                <canvas id="upload-preview-canvas" class="preview-media is-hidden"></canvas>
+                <canvas id="upload-preview-canvas" class="scan-canvas is-hidden"></canvas>
               </div>
 
-              <div class="action-bar">
-                <button id="btn-browse-image" class="sq-btn sq-btn-primary" type="button">
+              <div class="scan-btn-row">
+                <button id="btn-browse-image" class="zen-btn zen-btn-white" type="button">
                   Choose Image
                 </button>
-                <button id="btn-clear-upload" class="sq-btn sq-btn-secondary is-hidden" type="button">
+                <button id="btn-clear-upload" class="zen-btn zen-btn-line is-hidden" type="button">
                   Clear
                 </button>
               </div>
             </div>
 
             <!-- Camera Pane -->
-            <div id="scanner-camera-pane" class="scanner-block is-hidden">
-              <div class="sq-camera-box">
+            <div id="scanner-camera-pane" class="scan-pane is-hidden">
+              <div class="zen-camera">
                 <video id="camera-video" class="camera-video is-hidden" playsinline muted></video>
                 <canvas id="camera-overlay" class="camera-overlay is-hidden"></canvas>
 
-                <div id="camera-placeholder" class="empty-prompt">
-                  <span id="camera-status-text" class="prompt-title">
-                    Camera ready
-                  </span>
-                  <span class="prompt-sub">Start camera and point at a QR code</span>
+                <div id="camera-placeholder" class="zen-empty">
+                  <p id="camera-status-text" class="zen-empty-title">Live camera scanner</p>
+                  <p class="zen-empty-sub">Start camera and align a QR code inside the frame</p>
                 </div>
 
-                <div id="scan-reticle" class="sq-reticle is-hidden" aria-hidden="true">
+                <div id="scan-reticle" class="zen-reticle is-hidden" aria-hidden="true">
                   <span class="rc tl"></span>
                   <span class="rc tr"></span>
                   <span class="rc bl"></span>
@@ -382,58 +424,87 @@
                 </div>
               </div>
 
-              <div class="action-bar">
-                <button id="btn-toggle-camera" class="sq-btn sq-btn-primary" type="button">
+              <div class="scan-btn-row">
+                <button id="btn-toggle-camera" class="zen-btn zen-btn-white" type="button">
                   Start Camera
                 </button>
-                <button id="btn-switch-camera" class="sq-btn sq-btn-secondary is-hidden" type="button">
+                <button id="btn-switch-camera" class="zen-btn zen-btn-line is-hidden" type="button">
                   Flip Camera
                 </button>
               </div>
             </div>
 
-            <p id="scan-feedback" class="scan-status" role="status"></p>
+            <p id="scan-feedback" class="scan-note" role="status"></p>
           </div>
+        </div>
+      </aside>
 
-          <!-- Right: Decoded Result -->
-          <div class="pane pane-output">
-            <div class="result-box">
-              <div class="result-header">
+      <!-- RIGHT 50%: HERO STAGE -->
+      <main class="studio-right">
+        <!-- RIGHT: HERO QR STAGE -->
+        <section id="right-create" class="hero-stage" aria-label="QR code preview">
+          <div class="hero-qr-unit">
+            <div class="hero-qr-frame">
+              <div id="qr-preview-canvas" class="hero-qr-canvas" aria-label="Generated QR code"></div>
+            </div>
+
+            <div class="hero-meta">
+              <span id="preview-type-tag">URL</span>
+              <span id="preview-ec-tag">EC M &middot; 1024PX</span>
+            </div>
+
+            <div class="hero-actions">
+              <button id="btn-download-png" class="zen-btn zen-btn-white" type="button">
+                Download PNG
+              </button>
+              <button id="btn-download-svg" class="zen-btn zen-btn-line" type="button">
+                Download SVG
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT: DECODED RESULT STAGE -->
+        <section id="right-scan" class="hero-stage is-hidden" aria-label="Decoded QR result">
+          <div class="hero-result-unit">
+            <div class="result-panel">
+              <div class="result-top">
                 <span>Decoded Output</span>
-                <span id="scan-type-tag" class="mono-tag">IDLE</span>
+                <span id="scan-type-tag" class="result-tag">WAITING</span>
               </div>
 
               <div class="result-body">
-                <div id="result-empty" class="empty-prompt">
-                  <span class="prompt-title">No QR code scanned yet</span>
-                  <span class="prompt-sub">Upload an image or scan with your camera</span>
+                <div id="result-empty" class="zen-empty">
+                  <p class="zen-empty-title">Awaiting QR code</p>
+                  <p class="zen-empty-sub">Decoded link, WiFi, contact, or text appears here</p>
                 </div>
+
                 <div id="result-content" class="result-content is-hidden">
                   <div id="result-structured" class="result-structured"></div>
                 </div>
               </div>
             </div>
 
-            <div class="action-bar">
-              <button id="btn-copy-result" class="sq-btn sq-btn-primary" type="button" disabled>
+            <div class="hero-actions">
+              <button id="btn-copy-result" class="zen-btn zen-btn-white" type="button" disabled>
                 Copy
               </button>
               <a
                 id="btn-open-result"
-                class="sq-btn sq-btn-secondary is-hidden"
+                class="zen-btn zen-btn-line is-hidden"
                 href="#"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Open Link
+                Open
               </a>
-              <button id="btn-clear-result" class="sq-btn sq-btn-secondary" type="button" disabled>
+              <button id="btn-clear-result" class="zen-btn zen-btn-line" type="button" disabled>
                 Clear
               </button>
             </div>
 
-            <div id="scan-history-wrap" class="history-box is-hidden">
-              <span class="field-label">Recent</span>
+            <div id="scan-history-wrap" class="history-wrap is-hidden">
+              <span class="zen-label">Recent</span>
               <div id="scan-history-list" class="history-list"></div>
             </div>
           </div>
@@ -441,7 +512,7 @@
       </main>
     </div>
 
-    <div id="toast" class="sq-toast" role="status" aria-live="polite"></div>
+    <div id="toast" class="zen-toast" role="status" aria-live="polite"></div>
 
     <script type="module" src="/src/main.js"></script>
   </body>

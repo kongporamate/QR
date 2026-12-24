@@ -1,6 +1,9 @@
 import {
-  QUICK_THEMES,
+  PALETTES,
   buildWifiPayload,
+  buildEmailPayload,
+  buildPhonePayload,
+  buildContactPayload,
   generateQrSvg,
   downloadSvgFile,
   downloadPngFile,
@@ -14,17 +17,15 @@ import {
 
 const state = {
   activeTab: 'create',
-  makerMode: 'link',
+  template: 'link', // 'link' | 'wifi' | 'email' | 'phone' | 'contact'
   text: 'https://kong-qr.vercel.app',
-  wifi: {
-    ssid: '',
-    password: '',
-    security: 'WPA',
-    hidden: false,
-  },
-  theme: 'mono-dark',
-  fgColor: QUICK_THEMES['mono-dark'].fg,
-  bgColor: QUICK_THEMES['mono-dark'].bg,
+  wifi: { ssid: '', password: '', security: 'WPA', hidden: false },
+  email: { to: '', subject: '', body: '' },
+  phone: '',
+  contact: { name: '', org: '', phone: '', email: '' },
+  palette: 'white-black',
+  fgColor: PALETTES['white-black'].fg,
+  bgColor: PALETTES['white-black'].bg,
   dotStyle: 'square',
   logoDataUrl: null,
   currentSvg: '',
@@ -43,13 +44,19 @@ const state = {
 const dom = {
   tabCreate: document.getElementById('tab-create'),
   tabScan: document.getElementById('tab-scan'),
-  panelCreate: document.getElementById('panel-create'),
-  panelScan: document.getElementById('panel-scan'),
+  leftCreate: document.getElementById('left-create'),
+  leftScan: document.getElementById('left-scan'),
+  rightCreate: document.getElementById('right-create'),
+  rightScan: document.getElementById('right-scan'),
 
-  modeLink: document.getElementById('mode-link'),
-  modeWifi: document.getElementById('mode-wifi'),
-  inputGroupLink: document.getElementById('input-group-link'),
-  inputGroupWifi: document.getElementById('input-group-wifi'),
+  templateBtns: document.querySelectorAll('[data-template]'),
+  forms: {
+    link: document.getElementById('form-link'),
+    wifi: document.getElementById('form-wifi'),
+    email: document.getElementById('form-email'),
+    phone: document.getElementById('form-phone'),
+    contact: document.getElementById('form-contact'),
+  },
 
   textInput: document.getElementById('qr-text-input'),
   wifiSsid: document.getElementById('wifi-ssid'),
@@ -58,7 +65,18 @@ const dom = {
   wifiSecurityBtns: document.querySelectorAll('[data-security]'),
   wifiHidden: document.getElementById('wifi-hidden'),
 
-  quickThemeBtns: document.querySelectorAll('[data-theme]'),
+  emailTo: document.getElementById('email-to'),
+  emailSubject: document.getElementById('email-subject'),
+  emailBody: document.getElementById('email-body'),
+
+  phoneNumber: document.getElementById('phone-number'),
+
+  contactName: document.getElementById('contact-name'),
+  contactOrg: document.getElementById('contact-org'),
+  contactPhone: document.getElementById('contact-phone'),
+  contactEmail: document.getElementById('contact-email'),
+
+  paletteBtns: document.querySelectorAll('[data-palette]'),
   colorFg: document.getElementById('color-fg'),
   colorBg: document.getElementById('color-bg'),
   previewFg: document.getElementById('preview-fg'),
@@ -121,14 +139,39 @@ function showToast(message) {
   toastTimer = setTimeout(() => dom.toast.classList.remove('is-visible'), 2000);
 }
 
+// ========================
+// MAKER
+// ========================
 function getActivePayload() {
-  if (state.makerMode === 'wifi') return buildWifiPayload(state.wifi);
-  return state.text;
+  switch (state.template) {
+    case 'wifi':
+      return buildWifiPayload(state.wifi);
+    case 'email':
+      return buildEmailPayload(state.email);
+    case 'phone':
+      return buildPhonePayload(state.phone);
+    case 'contact':
+      return buildContactPayload(state.contact);
+    case 'link':
+    default:
+      return state.text;
+  }
 }
 
 function getTypeLabel() {
-  if (state.makerMode === 'wifi') return 'WIFI';
-  return /^https?:\/\//i.test(state.text.trim()) ? 'URL' : 'TEXT';
+  switch (state.template) {
+    case 'wifi':
+      return 'WIFI';
+    case 'email':
+      return 'EMAIL';
+    case 'phone':
+      return 'PHONE';
+    case 'contact':
+      return 'VCARD';
+    case 'link':
+    default:
+      return /^https?:\/\//i.test(state.text.trim()) ? 'URL' : 'TEXT';
+  }
 }
 
 function syncColorInputs() {
@@ -153,7 +196,7 @@ function renderQr() {
     state.currentSvg = svg;
     dom.qrStage.innerHTML = svg;
     dom.previewTypeTag.textContent = getTypeLabel();
-    dom.previewEcTag.textContent = `EC LEVEL ${ecLevel}`;
+    dom.previewEcTag.textContent = `EC ${ecLevel} · 1024PX`;
   } catch (err) {
     console.error('QR generation failed:', err);
     showToast('Content too long for QR code');
@@ -169,41 +212,42 @@ function setActiveTab(tab) {
   dom.tabScan.classList.toggle('is-active', !isCreate);
   dom.tabScan.setAttribute('aria-selected', String(!isCreate));
 
-  dom.panelCreate.classList.toggle('is-hidden', !isCreate);
-  dom.panelScan.classList.toggle('is-hidden', isCreate);
+  dom.leftCreate.classList.toggle('is-hidden', !isCreate);
+  dom.rightCreate.classList.toggle('is-hidden', !isCreate);
+  dom.leftScan.classList.toggle('is-hidden', isCreate);
+  dom.rightScan.classList.toggle('is-hidden', isCreate);
 
   if (isCreate && state.cameraActive) stopCamera();
 }
 
-function setMakerMode(mode) {
-  state.makerMode = mode;
-  const isLink = mode === 'link';
-
-  dom.modeLink.classList.toggle('is-active', isLink);
-  dom.modeLink.setAttribute('aria-selected', String(isLink));
-  dom.modeWifi.classList.toggle('is-active', !isLink);
-  dom.modeWifi.setAttribute('aria-selected', String(!isLink));
-
-  dom.inputGroupLink.classList.toggle('is-hidden', !isLink);
-  dom.inputGroupWifi.classList.toggle('is-hidden', isLink);
+function setTemplate(tpl) {
+  state.template = tpl;
+  dom.templateBtns.forEach((btn) => {
+    const active = btn.dataset.template === tpl;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+  Object.entries(dom.forms).forEach(([key, el]) => {
+    el.classList.toggle('is-hidden', key !== tpl);
+  });
   renderQr();
 }
 
-function applyTheme(key) {
-  const theme = QUICK_THEMES[key];
-  if (!theme) return;
-  state.theme = key;
-  state.fgColor = theme.fg;
-  state.bgColor = theme.bg;
-  dom.quickThemeBtns.forEach((btn) =>
-    btn.classList.toggle('is-active', btn.dataset.theme === key)
+function applyPalette(key) {
+  const pal = PALETTES[key];
+  if (!pal) return;
+  state.palette = key;
+  state.fgColor = pal.fg;
+  state.bgColor = pal.bg;
+  dom.paletteBtns.forEach((btn) =>
+    btn.classList.toggle('is-active', btn.dataset.palette === key)
   );
   renderQr();
 }
 
-function clearThemeHighlight() {
-  state.theme = null;
-  dom.quickThemeBtns.forEach((btn) => btn.classList.remove('is-active'));
+function clearPaletteHighlight() {
+  state.palette = null;
+  dom.paletteBtns.forEach((btn) => btn.classList.remove('is-active'));
 }
 
 function setDotStyle(styleKey) {
@@ -224,10 +268,10 @@ function handleLogoUpload(file) {
   const reader = new FileReader();
   reader.onload = () => {
     state.logoDataUrl = String(reader.result);
-    dom.btnAddLogo.textContent = 'Change Logo';
+    dom.btnAddLogo.textContent = 'Replace';
     dom.btnRemoveLogo.classList.remove('is-hidden');
     renderQr();
-    showToast('Logo added');
+    showToast('Logo applied');
   };
   reader.readAsDataURL(file);
 }
@@ -235,7 +279,7 @@ function handleLogoUpload(file) {
 function removeLogo() {
   state.logoDataUrl = null;
   dom.logoInput.value = '';
-  dom.btnAddLogo.textContent = '+ Upload Logo';
+  dom.btnAddLogo.textContent = '+ Upload';
   dom.btnRemoveLogo.classList.add('is-hidden');
   renderQr();
 }
@@ -248,7 +292,7 @@ const offscreenCtx = offscreenCanvas.getContext('2d', { willReadFrequently: true
 
 function setScanFeedback(text, tone = '') {
   dom.scanFeedback.textContent = text;
-  dom.scanFeedback.className = 'scan-status';
+  dom.scanFeedback.className = 'scan-note';
   if (tone) dom.scanFeedback.classList.add(tone);
 }
 
@@ -268,6 +312,24 @@ function setScanMode(mode) {
   setScanFeedback('');
 }
 
+function buildKvTable(rows) {
+  const table = document.createElement('div');
+  table.className = 'kv-table';
+  rows.forEach(([label, val]) => {
+    const row = document.createElement('div');
+    row.className = 'kv-row';
+    const k = document.createElement('span');
+    k.className = 'kv-k';
+    k.textContent = label;
+    const v = document.createElement('span');
+    v.className = 'kv-v';
+    v.textContent = val;
+    row.append(k, v);
+    table.appendChild(row);
+  });
+  return table;
+}
+
 function renderScanResult(parsed) {
   state.currentScanResult = parsed;
 
@@ -275,7 +337,7 @@ function renderScanResult(parsed) {
     dom.resultEmpty.classList.remove('is-hidden');
     dom.resultContent.classList.add('is-hidden');
     dom.resultStructured.innerHTML = '';
-    dom.scanTypeTag.textContent = 'IDLE';
+    dom.scanTypeTag.textContent = 'WAITING';
     dom.btnCopyResult.disabled = true;
     dom.btnClearResult.disabled = true;
     dom.btnOpenResult.classList.add('is-hidden');
@@ -284,38 +346,43 @@ function renderScanResult(parsed) {
 
   dom.resultEmpty.classList.add('is-hidden');
   dom.resultContent.classList.remove('is-hidden');
-  dom.scanTypeTag.textContent = parsed.kind === 'LINK' ? 'URL' : parsed.kind;
+  dom.scanTypeTag.textContent = parsed.kind;
   dom.btnCopyResult.disabled = false;
   dom.btnClearResult.disabled = false;
   dom.resultStructured.innerHTML = '';
+  dom.btnOpenResult.classList.add('is-hidden');
 
   if (parsed.kind === 'WIFI' && parsed.wifi) {
-    dom.btnOpenResult.classList.add('is-hidden');
-    const list = document.createElement('div');
-    list.className = 'wifi-rows';
     const rows = [
       ['Network', parsed.wifi.ssid || '—'],
       ['Security', parsed.wifi.security || 'None'],
       ['Password', parsed.wifi.password || '(None)'],
     ];
     if (parsed.wifi.hidden) rows.push(['Hidden', 'Yes']);
-
-    rows.forEach(([label, val]) => {
-      const row = document.createElement('div');
-      row.className = 'wifi-row';
-      const k = document.createElement('span');
-      k.className = 'wifi-key';
-      k.textContent = label;
-      const v = document.createElement('span');
-      v.className = 'wifi-val';
-      v.textContent = val;
-      row.append(k, v);
-      list.appendChild(row);
-    });
-    dom.resultStructured.appendChild(list);
-  } else if (parsed.kind === 'LINK' && parsed.href) {
+    dom.resultStructured.appendChild(buildKvTable(rows));
+  } else if (parsed.kind === 'CONTACT' && parsed.contact) {
+    const rows = [];
+    if (parsed.contact.name) rows.push(['Name', parsed.contact.name]);
+    if (parsed.contact.org) rows.push(['Company', parsed.contact.org]);
+    if (parsed.contact.phone) rows.push(['Phone', parsed.contact.phone]);
+    if (parsed.contact.email) rows.push(['Email', parsed.contact.email]);
+    dom.resultStructured.appendChild(buildKvTable(rows.length ? rows : [['vCard', parsed.raw]]));
+  } else if (parsed.kind === 'EMAIL' && parsed.email) {
+    const rows = [['To', parsed.email.to || '—']];
+    if (parsed.email.subject) rows.push(['Subject', parsed.email.subject]);
+    if (parsed.email.body) rows.push(['Message', parsed.email.body]);
+    dom.resultStructured.appendChild(buildKvTable(rows));
+    dom.btnOpenResult.href = parsed.href;
+    dom.btnOpenResult.textContent = 'Compose';
+    dom.btnOpenResult.classList.remove('is-hidden');
+  } else if (parsed.kind === 'PHONE' && parsed.phone) {
+    dom.resultStructured.appendChild(buildKvTable([['Number', parsed.phone]]));
+    dom.btnOpenResult.href = parsed.href;
+    dom.btnOpenResult.textContent = 'Call';
+    dom.btnOpenResult.classList.remove('is-hidden');
+  } else if (parsed.kind === 'URL' && parsed.href) {
     const box = document.createElement('div');
-    box.className = 'result-value';
+    box.className = 'result-text-block';
     const link = document.createElement('a');
     link.href = parsed.href;
     link.target = '_blank';
@@ -324,11 +391,11 @@ function renderScanResult(parsed) {
     box.appendChild(link);
     dom.resultStructured.appendChild(box);
     dom.btnOpenResult.href = parsed.href;
+    dom.btnOpenResult.textContent = 'Open Link';
     dom.btnOpenResult.classList.remove('is-hidden');
   } else {
-    dom.btnOpenResult.classList.add('is-hidden');
     const box = document.createElement('div');
-    box.className = 'result-value';
+    box.className = 'result-text-block';
     box.textContent = parsed.raw;
     dom.resultStructured.appendChild(box);
   }
@@ -349,14 +416,19 @@ function recordScanHistory(parsed) {
     btn.type = 'button';
     btn.className = 'history-item';
 
+    let summary = item.raw;
+    if (item.kind === 'WIFI' && item.wifi?.ssid) summary = item.wifi.ssid;
+    else if (item.kind === 'CONTACT' && item.contact?.name) summary = item.contact.name;
+    else if (item.kind === 'EMAIL' && item.email?.to) summary = item.email.to;
+    else if (item.kind === 'PHONE' && item.phone) summary = item.phone;
+
     const textSpan = document.createElement('span');
     textSpan.className = 'history-item-text';
-    textSpan.textContent =
-      item.kind === 'WIFI' && item.wifi?.ssid ? `WiFi: ${item.wifi.ssid}` : item.raw;
+    textSpan.textContent = summary;
 
     const tagSpan = document.createElement('span');
     tagSpan.className = 'history-item-tag';
-    tagSpan.textContent = item.kind === 'LINK' ? 'URL' : item.kind;
+    tagSpan.textContent = item.kind;
 
     btn.append(textSpan, tagSpan);
     btn.addEventListener('click', () => renderScanResult(item));
@@ -377,14 +449,12 @@ async function startCamera() {
     setScanFeedback('Camera API unavailable', 'is-error');
     return;
   }
-
   try {
     setScanFeedback('Requesting camera...');
     const stream = await navigator.mediaDevices.getUserMedia({
       video: { facingMode: { ideal: state.facingMode }, width: { ideal: 1280 }, height: { ideal: 720 } },
       audio: false,
     });
-
     state.cameraStream = stream;
     state.cameraActive = true;
     dom.cameraVideo.srcObject = stream;
@@ -467,10 +537,10 @@ function scanCameraLoop() {
 
 async function handleScanImageFile(file) {
   if (!file || !file.type.startsWith('image/')) {
-    setScanFeedback('Please select a valid image file', 'is-error');
+    setScanFeedback('Select a valid image file', 'is-error');
     return;
   }
-  setScanFeedback('Scanning image...');
+  setScanFeedback('Decoding...');
   try {
     const { result, canvas } = await decodeQrFromImageFile(file);
     const preview = dom.uploadPreviewCanvas;
@@ -488,7 +558,7 @@ async function handleScanImageFile(file) {
       handleDecodedValue(result.data, 'Decoded from image');
       showToast('QR decoded');
     } else {
-      setScanFeedback('No QR code detected in image', 'is-error');
+      setScanFeedback('No QR code found in image', 'is-error');
     }
   } catch (err) {
     console.error('Image decode error:', err);
@@ -510,8 +580,9 @@ function clearUploadedImage() {
 dom.tabCreate.addEventListener('click', () => setActiveTab('create'));
 dom.tabScan.addEventListener('click', () => setActiveTab('scan'));
 
-dom.modeLink.addEventListener('click', () => setMakerMode('link'));
-dom.modeWifi.addEventListener('click', () => setMakerMode('wifi'));
+dom.templateBtns.forEach((btn) => {
+  btn.addEventListener('click', () => setTemplate(btn.dataset.template));
+});
 
 dom.textInput.addEventListener('input', (e) => {
   state.text = e.target.value;
@@ -540,7 +611,7 @@ dom.wifiSecurityBtns.forEach((btn) => {
     dom.wifiSecurityBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
     dom.wifiPassword.disabled = state.wifi.security === 'nopass';
     dom.wifiPassword.placeholder =
-      state.wifi.security === 'nopass' ? 'No password required' : 'Network password';
+      state.wifi.security === 'nopass' ? 'No password' : 'Password';
     renderQr();
   });
 });
@@ -550,19 +621,59 @@ dom.wifiHidden.addEventListener('change', (e) => {
   renderQr();
 });
 
-dom.quickThemeBtns.forEach((btn) => {
-  btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+dom.emailTo.addEventListener('input', (e) => {
+  state.email.to = e.target.value;
+  renderQr();
+});
+
+dom.emailSubject.addEventListener('input', (e) => {
+  state.email.subject = e.target.value;
+  renderQr();
+});
+
+dom.emailBody.addEventListener('input', (e) => {
+  state.email.body = e.target.value;
+  renderQr();
+});
+
+dom.phoneNumber.addEventListener('input', (e) => {
+  state.phone = e.target.value;
+  renderQr();
+});
+
+dom.contactName.addEventListener('input', (e) => {
+  state.contact.name = e.target.value;
+  renderQr();
+});
+
+dom.contactOrg.addEventListener('input', (e) => {
+  state.contact.org = e.target.value;
+  renderQr();
+});
+
+dom.contactPhone.addEventListener('input', (e) => {
+  state.contact.phone = e.target.value;
+  renderQr();
+});
+
+dom.contactEmail.addEventListener('input', (e) => {
+  state.contact.email = e.target.value;
+  renderQr();
+});
+
+dom.paletteBtns.forEach((btn) => {
+  btn.addEventListener('click', () => applyPalette(btn.dataset.palette));
 });
 
 dom.colorFg.addEventListener('input', (e) => {
   state.fgColor = e.target.value;
-  clearThemeHighlight();
+  clearPaletteHighlight();
   renderQr();
 });
 
 dom.colorBg.addEventListener('input', (e) => {
   state.bgColor = e.target.value;
-  clearThemeHighlight();
+  clearPaletteHighlight();
   renderQr();
 });
 
@@ -660,17 +771,19 @@ window.addEventListener('paste', (e) => {
 
 dom.btnCopyResult.addEventListener('click', async () => {
   if (!state.currentScanResult) return;
+  const r = state.currentScanResult;
   const copyText =
-    state.currentScanResult.kind === 'WIFI' && state.currentScanResult.wifi?.password
-      ? state.currentScanResult.wifi.password
-      : state.currentScanResult.raw;
+    r.kind === 'WIFI' && r.wifi?.password
+      ? r.wifi.password
+      : r.kind === 'PHONE' && r.phone
+        ? r.phone
+        : r.kind === 'EMAIL' && r.email?.to
+          ? r.email.to
+          : r.raw;
+
   try {
     await navigator.clipboard.writeText(copyText);
-    showToast(
-      state.currentScanResult.kind === 'WIFI' && state.currentScanResult.wifi?.password
-        ? 'WiFi password copied'
-        : 'Copied to clipboard'
-    );
+    showToast('Copied');
   } catch {
     showToast('Copy failed');
   }

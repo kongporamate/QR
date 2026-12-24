@@ -1,17 +1,14 @@
 import jsQR from 'jsqr';
 
 /**
- * Multi-pass jsQR decoder so both classic light-background QR codes
- * and stylized dark-background / gradient QR codes decode reliably.
+ * Multi-pass jsQR decoder supporting both light-background and dark-background QR codes.
  */
 export function decodeQrFromImageData(imageData) {
   const { data, width, height } = imageData;
 
-  // Pass 1: Direct decode (handles standard & inverted QR codes)
   const direct = jsQR(data, width, height, { inversionAttempts: 'attemptBoth' });
   if (direct) return direct;
 
-  // Pass 2: Contrast-stretched luminance pass (helps colored/gradient modules)
   const pixelCount = width * height;
   const lum = new Float32Array(pixelCount);
   let minL = 255;
@@ -39,7 +36,6 @@ export function decodeQrFromImageData(imageData) {
   const contrastHit = jsQR(stretched, width, height, { inversionAttempts: 'attemptBoth' });
   if (contrastHit) return contrastHit;
 
-  // Pass 3: Hard threshold around midpoint
   const thresholded = new Uint8ClampedArray(data.length);
   for (let i = 0; i < pixelCount; i += 1) {
     const v = stretched[i * 4] > 110 ? 255 : 0;
@@ -62,9 +58,8 @@ export function drawDetectionBox(ctx, location) {
     location.bottomLeftCorner,
   ];
   ctx.save();
-  ctx.lineWidth = Math.max(3, Math.round(ctx.canvas.width * 0.008));
-  ctx.strokeStyle = '#38bdf8';
-  ctx.lineJoin = 'round';
+  ctx.lineWidth = Math.max(2, Math.round(ctx.canvas.width * 0.006));
+  ctx.strokeStyle = '#ffffff';
   ctx.beginPath();
   ctx.moveTo(points[0].x, points[0].y);
   for (let i = 1; i < points.length; i += 1) {
@@ -127,10 +122,12 @@ function unescapeWifiValue(str) {
 
 export function parseDecodedPayload(rawText) {
   const value = String(rawText || '').trim();
+  const upper = value.toUpperCase();
 
-  if (value.toUpperCase().startsWith('WIFI:')) {
+  // WiFi
+  if (upper.startsWith('WIFI:')) {
     const body = value.slice(5);
-    const fields = { security: 'Open', ssid: '', password: '', hidden: false };
+    const fields = { security: 'None', ssid: '', password: '', hidden: false };
     const regex = /([TSPH]):((?:\\.|[^;])*);/gi;
     let match;
     while ((match = regex.exec(body)) !== null) {
@@ -149,13 +146,53 @@ export function parseDecodedPayload(rawText) {
     return { kind: 'WIFI', raw: value, wifi: fields };
   }
 
+  // Contact (vCard)
+  if (upper.startsWith('BEGIN:VCARD')) {
+    const contact = { name: '', org: '', phone: '', email: '' };
+    value.split(/\r?\n/).forEach((line) => {
+      if (/^FN:/i.test(line)) contact.name = line.slice(3).trim();
+      else if (/^ORG:/i.test(line)) contact.org = line.slice(4).trim();
+      else if (/^TEL[^:]*:/i.test(line)) contact.phone = line.replace(/^TEL[^:]*:/i, '').trim();
+      else if (/^EMAIL[^:]*:/i.test(line)) contact.email = line.replace(/^EMAIL[^:]*:/i, '').trim();
+    });
+    return { kind: 'CONTACT', raw: value, contact };
+  }
+
+  // Email
+  if (upper.startsWith('MAILTO:')) {
+    const withoutScheme = value.slice(7);
+    const [addr, query = ''] = withoutScheme.split('?');
+    const params = new URLSearchParams(query);
+    return {
+      kind: 'EMAIL',
+      raw: value,
+      href: value,
+      email: {
+        to: decodeURIComponent(addr || ''),
+        subject: params.get('subject') || '',
+        body: params.get('body') || '',
+      },
+    };
+  }
+
+  // Phone
+  if (upper.startsWith('TEL:')) {
+    return {
+      kind: 'PHONE',
+      raw: value,
+      href: value,
+      phone: value.slice(4).trim(),
+    };
+  }
+
+  // HTTP / HTTPS URL
   try {
     const parsed = new URL(value);
     if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
-      return { kind: 'LINK', raw: value, href: parsed.href };
+      return { kind: 'URL', raw: value, href: parsed.href };
     }
   } catch {
-    // Not a URL
+    // Plain text
   }
 
   return { kind: 'TEXT', raw: value };
