@@ -1,5 +1,5 @@
 import {
-  PALETTES,
+  FINISHES,
   buildWifiPayload,
   buildEmailPayload,
   buildPhonePayload,
@@ -15,19 +15,143 @@ import {
   parseDecodedPayload,
 } from './qrScanner.js';
 
+// ========================
+// BILINGUAL COPY (EN / TH)
+// ========================
+const COPY = {
+  en: {
+    navCreate: 'Create',
+    navScan: 'Scan',
+    heroTitle: 'QR Code Studio',
+    heroSub: 'Designed for clarity. Instant creation and scanning.',
+    tplLink: 'URL',
+    tplWifi: 'WiFi',
+    tplEmail: 'Email',
+    tplPhone: 'Phone',
+    tplContact: 'Contact',
+    lblDestination: 'Link or Text',
+    lblSsid: 'Network Name',
+    lblPassword: 'Password',
+    btnShow: 'Show',
+    btnHide: 'Hide',
+    secOpen: 'Open',
+    lblHidden: 'Hidden',
+    lblEmailTo: 'To',
+    lblSubject: 'Subject',
+    lblMessage: 'Message',
+    lblPhone: 'Phone Number',
+    lblFullName: 'Full Name',
+    lblCompany: 'Company',
+    lblEmail: 'Email',
+    lblFinish: 'Finish',
+    lblFg: 'Ink',
+    lblBg: 'Surface',
+    lblStyle: 'Style',
+    stSquare: 'Square',
+    stRounded: 'Rounded',
+    stDots: 'Dots',
+    lblLogo: 'Logo',
+    btnAddLogo: 'Add Logo',
+    btnChangeLogo: 'Change',
+    btnPng: 'Download PNG',
+    btnSvg: 'SVG',
+    scanUpload: 'Upload Image',
+    scanCamera: 'Camera',
+    dropTitle: 'Drop an image or click to browse',
+    dropSub: 'PNG, JPG, WebP, SVG · Paste with Ctrl+V',
+    btnChooseImage: 'Choose Image',
+    btnClear: 'Clear',
+    camReady: 'Live Camera Scanner',
+    camSub: 'Align any QR code inside the frame',
+    btnStartCam: 'Start Camera',
+    btnStopCam: 'Stop Camera',
+    btnFlipCam: 'Flip Camera',
+    lblDecoded: 'Decoded Result',
+    resEmptyTitle: 'Waiting for a QR code',
+    resEmptySub: 'Links, Wi-Fi, contacts, and text appear here',
+    btnCopy: 'Copy',
+    btnOpen: 'Open',
+    btnOpenLink: 'Open Link',
+    btnCall: 'Call',
+    btnCompose: 'Compose',
+    lblRecent: 'Recent',
+    statusReady: 'Ready',
+  },
+  th: {
+    navCreate: 'สร้าง',
+    navScan: 'สแกน',
+    heroTitle: 'สตูดิโอ QR Code',
+    heroSub: 'เรียบง่าย ชัดเจน สร้างและสแกนได้ทันที',
+    tplLink: 'ลิงก์',
+    tplWifi: 'WiFi',
+    tplEmail: 'อีเมล',
+    tplPhone: 'เบอร์โทร',
+    tplContact: 'รายชื่อ',
+    lblDestination: 'ลิงก์หรือข้อความ',
+    lblSsid: 'ชื่อเครือข่าย (SSID)',
+    lblPassword: 'รหัสผ่าน',
+    btnShow: 'แสดง',
+    btnHide: 'ซ่อน',
+    secOpen: 'ไม่มีรหัส',
+    lblHidden: 'เครือข่ายที่ซ่อน',
+    lblEmailTo: 'ผู้รับ',
+    lblSubject: 'หัวข้อ',
+    lblMessage: 'ข้อความ',
+    lblPhone: 'เบอร์โทรศัพท์',
+    lblFullName: 'ชื่อ-นามสกุล',
+    lblCompany: 'บริษัท',
+    lblEmail: 'อีเมล',
+    lblFinish: 'โทนสี',
+    lblFg: 'สีโค้ด',
+    lblBg: 'พื้นหลัง',
+    lblStyle: 'รูปแบบ',
+    stSquare: 'เหลี่ยม',
+    stRounded: 'มน',
+    stDots: 'จุด',
+    lblLogo: 'โลโก้',
+    btnAddLogo: 'เพิ่มโลโก้',
+    btnChangeLogo: 'เปลี่ยน',
+    btnPng: 'ดาวน์โหลด PNG',
+    btnSvg: 'SVG',
+    scanUpload: 'อัปโหลดรูป',
+    scanCamera: 'กล้อง',
+    dropTitle: 'ลากรูปมาวาง หรือคลิกเพื่อเลือกไฟล์',
+    dropSub: 'PNG, JPG, WebP, SVG · วางด้วย Ctrl+V',
+    btnChooseImage: 'เลือกรูปภาพ',
+    btnClear: 'ล้าง',
+    camReady: 'สแกนผ่านกล้องสด',
+    camSub: 'จัดตำแหน่ง QR Code ให้อยู่ในกรอบ',
+    btnStartCam: 'เปิดกล้อง',
+    btnStopCam: 'ปิดกล้อง',
+    btnFlipCam: 'สลับกล้อง',
+    lblDecoded: 'ผลลัพธ์การสแกน',
+    resEmptyTitle: 'รอสแกน QR Code',
+    resEmptySub: 'ลิงก์ Wi-Fi รายชื่อ หรือข้อความจะแสดงที่นี่',
+    btnCopy: 'คัดลอก',
+    btnOpen: 'เปิด',
+    btnOpenLink: 'เปิดลิงก์',
+    btnCall: 'โทรออก',
+    btnCompose: 'ส่งอีเมล',
+    lblRecent: 'ล่าสุด',
+    statusReady: 'พร้อม',
+  },
+};
+
 const state = {
+  lang: 'en',
   activeTab: 'create',
-  template: 'link', // 'link' | 'wifi' | 'email' | 'phone' | 'contact'
+  template: 'link',
   text: 'https://kong-qr.vercel.app',
   wifi: { ssid: '', password: '', security: 'WPA', hidden: false },
   email: { to: '', subject: '', body: '' },
   phone: '',
   contact: { name: '', org: '', phone: '', email: '' },
-  palette: 'white-black',
-  fgColor: PALETTES['white-black'].fg,
-  bgColor: PALETTES['white-black'].bg,
+  finish: 'porcelain',
+  fgColor: FINISHES.porcelain.fg,
+  bgColor: FINISHES.porcelain.bg,
   dotStyle: 'square',
   logoDataUrl: null,
+  logoName: '',
   currentSvg: '',
 
   scanMode: 'upload',
@@ -42,12 +166,11 @@ const state = {
 };
 
 const dom = {
+  btnLang: document.getElementById('btn-lang'),
   tabCreate: document.getElementById('tab-create'),
   tabScan: document.getElementById('tab-scan'),
-  leftCreate: document.getElementById('left-create'),
-  leftScan: document.getElementById('left-scan'),
-  rightCreate: document.getElementById('right-create'),
-  rightScan: document.getElementById('right-scan'),
+  panelCreate: document.getElementById('panel-create'),
+  panelScan: document.getElementById('panel-scan'),
 
   templateBtns: document.querySelectorAll('[data-template]'),
   forms: {
@@ -76,20 +199,22 @@ const dom = {
   contactPhone: document.getElementById('contact-phone'),
   contactEmail: document.getElementById('contact-email'),
 
-  paletteBtns: document.querySelectorAll('[data-palette]'),
+  finishBtns: document.querySelectorAll('[data-finish]'),
   colorFg: document.getElementById('color-fg'),
   colorBg: document.getElementById('color-bg'),
   previewFg: document.getElementById('preview-fg'),
   previewBg: document.getElementById('preview-bg'),
-  hexFg: document.getElementById('hex-fg'),
-  hexBg: document.getElementById('hex-bg'),
 
   dotStyleBtns: document.querySelectorAll('[data-dot-style]'),
 
   logoInput: document.getElementById('logo-file-input'),
   btnAddLogo: document.getElementById('btn-add-logo'),
+  logoChip: document.getElementById('logo-chip'),
+  logoThumb: document.getElementById('logo-thumb'),
+  logoFilename: document.getElementById('logo-filename'),
   btnRemoveLogo: document.getElementById('btn-remove-logo'),
 
+  qrPedestal: document.querySelector('.qr-pedestal'),
   qrStage: document.getElementById('qr-preview-canvas'),
   previewTypeTag: document.getElementById('preview-type-tag'),
   previewEcTag: document.getElementById('preview-ec-tag'),
@@ -131,12 +256,35 @@ const dom = {
   toast: document.getElementById('toast'),
 };
 
+function t(key) {
+  return COPY[state.lang][key] || COPY.en[key] || key;
+}
+
+function applyLanguage(lang) {
+  state.lang = lang;
+  document.documentElement.lang = lang;
+  dom.btnLang.textContent = lang === 'en' ? 'TH' : 'EN';
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    if (key && COPY[lang][key]) {
+      el.textContent = COPY[lang][key];
+    }
+  });
+  dom.btnAddLogo.textContent = state.logoDataUrl ? t('btnChangeLogo') : t('btnAddLogo');
+  dom.btnToggleCamera.textContent = state.cameraActive ? t('btnStopCam') : t('btnStartCam');
+  dom.wifiTogglePass.textContent =
+    dom.wifiPassword.type === 'password' ? t('btnShow') : t('btnHide');
+  if (!state.currentScanResult) {
+    dom.scanTypeTag.textContent = t('statusReady');
+  }
+}
+
 let toastTimer = null;
 function showToast(message) {
   dom.toast.textContent = message;
   dom.toast.classList.add('is-visible');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => dom.toast.classList.remove('is-visible'), 2000);
+  toastTimer = setTimeout(() => dom.toast.classList.remove('is-visible'), 2100);
 }
 
 // ========================
@@ -161,16 +309,16 @@ function getActivePayload() {
 function getTypeLabel() {
   switch (state.template) {
     case 'wifi':
-      return 'WIFI';
+      return 'Wi-Fi';
     case 'email':
-      return 'EMAIL';
+      return 'Email';
     case 'phone':
-      return 'PHONE';
+      return 'Phone';
     case 'contact':
-      return 'VCARD';
+      return 'Contact';
     case 'link':
     default:
-      return /^https?:\/\//i.test(state.text.trim()) ? 'URL' : 'TEXT';
+      return /^https?:\/\//i.test(state.text.trim()) ? 'URL' : 'Text';
   }
 }
 
@@ -179,8 +327,7 @@ function syncColorInputs() {
   dom.colorBg.value = state.bgColor;
   dom.previewFg.style.backgroundColor = state.fgColor;
   dom.previewBg.style.backgroundColor = state.bgColor;
-  dom.hexFg.textContent = state.fgColor.toUpperCase();
-  dom.hexBg.textContent = state.bgColor.toUpperCase();
+  dom.qrPedestal.style.backgroundColor = state.bgColor;
 }
 
 function renderQr() {
@@ -196,7 +343,7 @@ function renderQr() {
     state.currentSvg = svg;
     dom.qrStage.innerHTML = svg;
     dom.previewTypeTag.textContent = getTypeLabel();
-    dom.previewEcTag.textContent = `EC ${ecLevel} · 1024PX`;
+    dom.previewEcTag.textContent = `1024px · Level ${ecLevel}`;
   } catch (err) {
     console.error('QR generation failed:', err);
     showToast('Content too long for QR code');
@@ -212,10 +359,8 @@ function setActiveTab(tab) {
   dom.tabScan.classList.toggle('is-active', !isCreate);
   dom.tabScan.setAttribute('aria-selected', String(!isCreate));
 
-  dom.leftCreate.classList.toggle('is-hidden', !isCreate);
-  dom.rightCreate.classList.toggle('is-hidden', !isCreate);
-  dom.leftScan.classList.toggle('is-hidden', isCreate);
-  dom.rightScan.classList.toggle('is-hidden', isCreate);
+  dom.panelCreate.classList.toggle('is-hidden', !isCreate);
+  dom.panelScan.classList.toggle('is-hidden', isCreate);
 
   if (isCreate && state.cameraActive) stopCamera();
 }
@@ -233,21 +378,21 @@ function setTemplate(tpl) {
   renderQr();
 }
 
-function applyPalette(key) {
-  const pal = PALETTES[key];
-  if (!pal) return;
-  state.palette = key;
-  state.fgColor = pal.fg;
-  state.bgColor = pal.bg;
-  dom.paletteBtns.forEach((btn) =>
-    btn.classList.toggle('is-active', btn.dataset.palette === key)
+function applyFinish(key) {
+  const fin = FINISHES[key];
+  if (!fin) return;
+  state.finish = key;
+  state.fgColor = fin.fg;
+  state.bgColor = fin.bg;
+  dom.finishBtns.forEach((btn) =>
+    btn.classList.toggle('is-active', btn.dataset.finish === key)
   );
   renderQr();
 }
 
-function clearPaletteHighlight() {
-  state.palette = null;
-  dom.paletteBtns.forEach((btn) => btn.classList.remove('is-active'));
+function clearFinishHighlight() {
+  state.finish = null;
+  dom.finishBtns.forEach((btn) => btn.classList.remove('is-active'));
 }
 
 function setDotStyle(styleKey) {
@@ -268,19 +413,23 @@ function handleLogoUpload(file) {
   const reader = new FileReader();
   reader.onload = () => {
     state.logoDataUrl = String(reader.result);
-    dom.btnAddLogo.textContent = 'Replace';
-    dom.btnRemoveLogo.classList.remove('is-hidden');
+    state.logoName = file.name;
+    dom.logoThumb.src = state.logoDataUrl;
+    dom.logoFilename.textContent = file.name;
+    dom.logoChip.classList.remove('is-hidden');
+    dom.btnAddLogo.textContent = t('btnChangeLogo');
     renderQr();
-    showToast('Logo applied');
+    showToast(state.lang === 'th' ? 'เพิ่มโลโก้แล้ว' : 'Logo added');
   };
   reader.readAsDataURL(file);
 }
 
 function removeLogo() {
   state.logoDataUrl = null;
+  state.logoName = '';
   dom.logoInput.value = '';
-  dom.btnAddLogo.textContent = '+ Upload';
-  dom.btnRemoveLogo.classList.add('is-hidden');
+  dom.logoChip.classList.add('is-hidden');
+  dom.btnAddLogo.textContent = t('btnAddLogo');
   renderQr();
 }
 
@@ -292,7 +441,7 @@ const offscreenCtx = offscreenCanvas.getContext('2d', { willReadFrequently: true
 
 function setScanFeedback(text, tone = '') {
   dom.scanFeedback.textContent = text;
-  dom.scanFeedback.className = 'scan-note';
+  dom.scanFeedback.className = 'scan-feedback';
   if (tone) dom.scanFeedback.classList.add(tone);
 }
 
@@ -312,22 +461,22 @@ function setScanMode(mode) {
   setScanFeedback('');
 }
 
-function buildKvTable(rows) {
-  const table = document.createElement('div');
-  table.className = 'kv-table';
+function buildIosGroup(rows) {
+  const group = document.createElement('div');
+  group.className = 'ios-group';
   rows.forEach(([label, val]) => {
     const row = document.createElement('div');
-    row.className = 'kv-row';
+    row.className = 'ios-row';
     const k = document.createElement('span');
-    k.className = 'kv-k';
+    k.className = 'ios-key';
     k.textContent = label;
     const v = document.createElement('span');
-    v.className = 'kv-v';
+    v.className = 'ios-val';
     v.textContent = val;
     row.append(k, v);
-    table.appendChild(row);
+    group.appendChild(row);
   });
-  return table;
+  return group;
 }
 
 function renderScanResult(parsed) {
@@ -337,7 +486,8 @@ function renderScanResult(parsed) {
     dom.resultEmpty.classList.remove('is-hidden');
     dom.resultContent.classList.add('is-hidden');
     dom.resultStructured.innerHTML = '';
-    dom.scanTypeTag.textContent = 'WAITING';
+    dom.scanTypeTag.textContent = t('statusReady');
+    dom.scanTypeTag.classList.remove('is-active');
     dom.btnCopyResult.disabled = true;
     dom.btnClearResult.disabled = true;
     dom.btnOpenResult.classList.add('is-hidden');
@@ -347,6 +497,7 @@ function renderScanResult(parsed) {
   dom.resultEmpty.classList.add('is-hidden');
   dom.resultContent.classList.remove('is-hidden');
   dom.scanTypeTag.textContent = parsed.kind;
+  dom.scanTypeTag.classList.add('is-active');
   dom.btnCopyResult.disabled = false;
   dom.btnClearResult.disabled = false;
   dom.resultStructured.innerHTML = '';
@@ -359,30 +510,30 @@ function renderScanResult(parsed) {
       ['Password', parsed.wifi.password || '(None)'],
     ];
     if (parsed.wifi.hidden) rows.push(['Hidden', 'Yes']);
-    dom.resultStructured.appendChild(buildKvTable(rows));
+    dom.resultStructured.appendChild(buildIosGroup(rows));
   } else if (parsed.kind === 'CONTACT' && parsed.contact) {
     const rows = [];
     if (parsed.contact.name) rows.push(['Name', parsed.contact.name]);
     if (parsed.contact.org) rows.push(['Company', parsed.contact.org]);
     if (parsed.contact.phone) rows.push(['Phone', parsed.contact.phone]);
     if (parsed.contact.email) rows.push(['Email', parsed.contact.email]);
-    dom.resultStructured.appendChild(buildKvTable(rows.length ? rows : [['vCard', parsed.raw]]));
+    dom.resultStructured.appendChild(buildIosGroup(rows.length ? rows : [['vCard', parsed.raw]]));
   } else if (parsed.kind === 'EMAIL' && parsed.email) {
     const rows = [['To', parsed.email.to || '—']];
     if (parsed.email.subject) rows.push(['Subject', parsed.email.subject]);
     if (parsed.email.body) rows.push(['Message', parsed.email.body]);
-    dom.resultStructured.appendChild(buildKvTable(rows));
+    dom.resultStructured.appendChild(buildIosGroup(rows));
     dom.btnOpenResult.href = parsed.href;
-    dom.btnOpenResult.textContent = 'Compose';
+    dom.btnOpenResult.textContent = t('btnCompose');
     dom.btnOpenResult.classList.remove('is-hidden');
   } else if (parsed.kind === 'PHONE' && parsed.phone) {
-    dom.resultStructured.appendChild(buildKvTable([['Number', parsed.phone]]));
+    dom.resultStructured.appendChild(buildIosGroup([['Number', parsed.phone]]));
     dom.btnOpenResult.href = parsed.href;
-    dom.btnOpenResult.textContent = 'Call';
+    dom.btnOpenResult.textContent = t('btnCall');
     dom.btnOpenResult.classList.remove('is-hidden');
   } else if (parsed.kind === 'URL' && parsed.href) {
     const box = document.createElement('div');
-    box.className = 'result-text-block';
+    box.className = 'result-text-box';
     const link = document.createElement('a');
     link.href = parsed.href;
     link.target = '_blank';
@@ -391,11 +542,11 @@ function renderScanResult(parsed) {
     box.appendChild(link);
     dom.resultStructured.appendChild(box);
     dom.btnOpenResult.href = parsed.href;
-    dom.btnOpenResult.textContent = 'Open Link';
+    dom.btnOpenResult.textContent = t('btnOpenLink');
     dom.btnOpenResult.classList.remove('is-hidden');
   } else {
     const box = document.createElement('div');
-    box.className = 'result-text-block';
+    box.className = 'result-text-box';
     box.textContent = parsed.raw;
     dom.resultStructured.appendChild(box);
   }
@@ -464,7 +615,7 @@ async function startCamera() {
     dom.cameraOverlay.classList.remove('is-hidden');
     dom.scanReticle.classList.remove('is-hidden');
     dom.cameraPlaceholder.classList.add('is-hidden');
-    dom.btnToggleCamera.textContent = 'Stop Camera';
+    dom.btnToggleCamera.textContent = t('btnStopCam');
     setScanFeedback('Scanning...');
 
     if (navigator.mediaDevices.enumerateDevices) {
@@ -488,7 +639,7 @@ function stopCamera() {
     state.scanRafId = null;
   }
   if (state.cameraStream) {
-    state.cameraStream.getTracks().forEach((t) => t.stop());
+    state.cameraStream.getTracks().forEach((tr) => tr.stop());
     state.cameraStream = null;
   }
   state.cameraActive = false;
@@ -497,7 +648,7 @@ function stopCamera() {
   dom.cameraOverlay.classList.add('is-hidden');
   dom.scanReticle.classList.add('is-hidden');
   dom.cameraPlaceholder.classList.remove('is-hidden');
-  dom.btnToggleCamera.textContent = 'Start Camera';
+  dom.btnToggleCamera.textContent = t('btnStartCam');
   dom.btnSwitchCamera.classList.add('is-hidden');
 }
 
@@ -527,7 +678,7 @@ function scanCameraLoop() {
         state.lastDecodedRaw = decoded.data;
         state.lastCameraDecodeAt = now;
         handleDecodedValue(decoded.data, 'Decoded from camera');
-        showToast('QR decoded');
+        showToast(state.lang === 'th' ? 'สแกนสำเร็จ' : 'QR decoded');
       }
     }
   }
@@ -555,10 +706,16 @@ async function handleScanImageFile(file) {
     dom.btnClearUpload.classList.remove('is-hidden');
 
     if (result && result.data) {
-      handleDecodedValue(result.data, 'Decoded from image');
-      showToast('QR decoded');
+      handleDecodedValue(
+        result.data,
+        state.lang === 'th' ? 'อ่าน QR Code สำเร็จ' : 'Decoded from image'
+      );
+      showToast(state.lang === 'th' ? 'สแกนสำเร็จ' : 'QR decoded');
     } else {
-      setScanFeedback('No QR code found in image', 'is-error');
+      setScanFeedback(
+        state.lang === 'th' ? 'ไม่พบ QR Code ในรูปนี้' : 'No QR code found in image',
+        'is-error'
+      );
     }
   } catch (err) {
     console.error('Image decode error:', err);
@@ -577,6 +734,10 @@ function clearUploadedImage() {
 // ========================
 // EVENTS
 // ========================
+dom.btnLang.addEventListener('click', () => {
+  applyLanguage(state.lang === 'en' ? 'th' : 'en');
+});
+
 dom.tabCreate.addEventListener('click', () => setActiveTab('create'));
 dom.tabScan.addEventListener('click', () => setActiveTab('scan'));
 
@@ -602,7 +763,7 @@ dom.wifiPassword.addEventListener('input', (e) => {
 dom.wifiTogglePass.addEventListener('click', () => {
   const hidden = dom.wifiPassword.type === 'password';
   dom.wifiPassword.type = hidden ? 'text' : 'password';
-  dom.wifiTogglePass.textContent = hidden ? 'Hide' : 'Show';
+  dom.wifiTogglePass.textContent = hidden ? t('btnHide') : t('btnShow');
 });
 
 dom.wifiSecurityBtns.forEach((btn) => {
@@ -661,19 +822,19 @@ dom.contactEmail.addEventListener('input', (e) => {
   renderQr();
 });
 
-dom.paletteBtns.forEach((btn) => {
-  btn.addEventListener('click', () => applyPalette(btn.dataset.palette));
+dom.finishBtns.forEach((btn) => {
+  btn.addEventListener('click', () => applyFinish(btn.dataset.finish));
 });
 
 dom.colorFg.addEventListener('input', (e) => {
   state.fgColor = e.target.value;
-  clearPaletteHighlight();
+  clearFinishHighlight();
   renderQr();
 });
 
 dom.colorBg.addEventListener('input', (e) => {
   state.bgColor = e.target.value;
-  clearPaletteHighlight();
+  clearFinishHighlight();
   renderQr();
 });
 
@@ -690,14 +851,14 @@ dom.btnRemoveLogo.addEventListener('click', removeLogo);
 dom.btnDownloadSvg.addEventListener('click', () => {
   if (!state.currentSvg) return;
   downloadSvgFile(state.currentSvg, 'kong-qr.svg');
-  showToast('Saved kong-qr.svg');
+  showToast(state.lang === 'th' ? 'บันทึก kong-qr.svg แล้ว' : 'Saved kong-qr.svg');
 });
 
 dom.btnDownloadPng.addEventListener('click', async () => {
   if (!state.currentSvg) return;
   try {
     await downloadPngFile(state.currentSvg, 'kong-qr.png', 1024);
-    showToast('Saved kong-qr.png');
+    showToast(state.lang === 'th' ? 'บันทึก kong-qr.png แล้ว' : 'Saved kong-qr.png');
   } catch (err) {
     console.error('PNG export failed:', err);
     showToast('PNG export failed');
@@ -710,7 +871,7 @@ dom.scanModeCamera.addEventListener('click', () => setScanMode('camera'));
 dom.btnToggleCamera.addEventListener('click', () => {
   if (state.cameraActive) {
     stopCamera();
-    setScanFeedback('Camera stopped');
+    setScanFeedback('');
   } else {
     startCamera();
   }
@@ -783,7 +944,7 @@ dom.btnCopyResult.addEventListener('click', async () => {
 
   try {
     await navigator.clipboard.writeText(copyText);
-    showToast('Copied');
+    showToast(state.lang === 'th' ? 'คัดลอกแล้ว' : 'Copied');
   } catch {
     showToast('Copy failed');
   }

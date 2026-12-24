@@ -1,10 +1,10 @@
 import QRCode from 'qrcode';
 
-export const PALETTES = {
-  'white-black': { fg: '#ffffff', bg: '#060606' },
-  'black-white': { fg: '#060606', bg: '#ffffff' },
-  'silver-dark': { fg: '#d4d4d8', bg: '#141416' },
-  'bone-ink': { fg: '#f5f0e6', bg: '#0a0a09' },
+export const FINISHES = {
+  porcelain: { fg: '#1d1d1f', bg: '#ffffff' },
+  midnight: { fg: '#f5f5f7', bg: '#111113' },
+  titanium: { fg: '#e5e5ea', bg: '#1c1c1e' },
+  sapphire: { fg: '#0071e3', bg: '#ffffff' },
 };
 
 function escapeXml(str) {
@@ -59,33 +59,50 @@ function isFinderModule(row, col, count) {
   );
 }
 
-function buildSquareFinder(x, y, cell, color) {
-  const outer = cell * 7;
-  const hole = cell * 5;
-  const inner = cell * 3;
-  const outerPath = `M${x.toFixed(2)},${y.toFixed(2)}h${outer.toFixed(2)}v${outer.toFixed(2)}h-${outer.toFixed(2)}Z`;
-  const holePath = `M${(x + cell).toFixed(2)},${(y + cell).toFixed(2)}h${hole.toFixed(2)}v${hole.toFixed(2)}h-${hole.toFixed(2)}Z`;
-  const innerRect = `<rect x="${(x + cell * 2).toFixed(2)}" y="${(y + cell * 2).toFixed(2)}" width="${inner.toFixed(2)}" height="${inner.toFixed(2)}" fill="${color}" />`;
-  return `<path d="${outerPath} ${holePath}" fill="${color}" fill-rule="evenodd" />${innerRect}`;
-}
-
-function buildChamferedSquare(x, y, size, cut) {
-  // Architectural 45-degree chamfer on top-left & bottom-right corners (still 100% straight lines, zero curves)
+function roundedRectPath(x, y, w, h, r) {
+  const rad = Math.min(r, w / 2, h / 2);
+  if (rad <= 0) {
+    return `M${x.toFixed(2)},${y.toFixed(2)}h${w.toFixed(2)}v${h.toFixed(2)}h-${w.toFixed(2)}Z`;
+  }
   return [
-    `M${(x + cut).toFixed(2)},${y.toFixed(2)}`,
-    `L${(x + size).toFixed(2)},${y.toFixed(2)}`,
-    `L${(x + size).toFixed(2)},${(y + size - cut).toFixed(2)}`,
-    `L${(x + size - cut).toFixed(2)},${(y + size).toFixed(2)}`,
-    `L${x.toFixed(2)},${(y + size).toFixed(2)}`,
-    `L${x.toFixed(2)},${(y + cut).toFixed(2)}`,
+    `M${(x + rad).toFixed(2)},${y.toFixed(2)}`,
+    `H${(x + w - rad).toFixed(2)}`,
+    `A${rad.toFixed(2)},${rad.toFixed(2)} 0 0 1 ${(x + w).toFixed(2)},${(y + rad).toFixed(2)}`,
+    `V${(y + h - rad).toFixed(2)}`,
+    `A${rad.toFixed(2)},${rad.toFixed(2)} 0 0 1 ${(x + w - rad).toFixed(2)},${(y + h).toFixed(2)}`,
+    `H${(x + rad).toFixed(2)}`,
+    `A${rad.toFixed(2)},${rad.toFixed(2)} 0 0 1 ${x.toFixed(2)},${(y + h - rad).toFixed(2)}`,
+    `V${(y + rad).toFixed(2)}`,
+    `A${rad.toFixed(2)},${rad.toFixed(2)} 0 0 1 ${(x + rad).toFixed(2)},${y.toFixed(2)}`,
     'Z',
   ].join(' ');
 }
 
+function buildFinder(x, y, cell, dotStyle, color) {
+  const outerR = dotStyle === 'square' ? 0 : dotStyle === 'rounded' ? cell * 1.2 : cell * 1.8;
+  const holeR = dotStyle === 'square' ? 0 : dotStyle === 'rounded' ? cell * 0.65 : cell * 1.1;
+  const innerR = dotStyle === 'square' ? 0 : dotStyle === 'rounded' ? cell * 0.55 : cell * 1.5;
+
+  const outerPath = roundedRectPath(x, y, cell * 7, cell * 7, outerR);
+  const holePath = roundedRectPath(x + cell, y + cell, cell * 5, cell * 5, holeR);
+
+  let innerMarkup = '';
+  if (dotStyle === 'dots') {
+    const cx = x + cell * 3.5;
+    const cy = y + cell * 3.5;
+    innerMarkup = `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${(cell * 1.5).toFixed(2)}" fill="${color}" />`;
+  } else {
+    const innerPath = roundedRectPath(x + cell * 2, y + cell * 2, cell * 3, cell * 3, innerR);
+    innerMarkup = `<path d="${innerPath}" fill="${color}" />`;
+  }
+
+  return `<path d="${outerPath} ${holePath}" fill="${color}" fill-rule="evenodd" />${innerMarkup}`;
+}
+
 export function generateQrSvg({
   text,
-  fgColor = '#ffffff',
-  bgColor = '#060606',
+  fgColor = '#1d1d1f',
+  bgColor = '#ffffff',
   dotStyle = 'square',
   logoDataUrl = null,
 }) {
@@ -94,7 +111,7 @@ export function generateQrSvg({
   const qr = QRCode.create(payload, { errorCorrectionLevel: ecLevel });
 
   const count = qr.modules.size;
-  const marginModules = 2;
+  const marginModules = 2.5;
   const viewBoxSize = 400;
   const cell = viewBoxSize / (count + marginModules * 2);
   const offset = marginModules * cell;
@@ -116,7 +133,7 @@ export function generateQrSvg({
     [count - 7, 0],
   ];
   for (const [fr, fc] of finders) {
-    parts.push(buildSquareFinder(offset + fc * cell, offset + fr * cell, cell, fill));
+    parts.push(buildFinder(offset + fc * cell, offset + fr * cell, cell, dotStyle, fill));
   }
 
   for (let r = 0; r < count; r += 1) {
@@ -131,13 +148,13 @@ export function generateQrSvg({
       if (dotStyle === 'dots') {
         const cx = x + cell / 2;
         const cy = y + cell / 2;
-        const rad = cell * 0.41;
-        parts.push(`<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${rad.toFixed(2)}" fill="${fill}" />`);
-      } else if (dotStyle === 'classy') {
-        const inset = cell * 0.05;
+        parts.push(`<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${(cell * 0.42).toFixed(2)}" fill="${fill}" />`);
+      } else if (dotStyle === 'rounded') {
+        const inset = cell * 0.04;
         const size = cell - inset * 2;
-        const cut = size * 0.34;
-        parts.push(`<path d="${buildChamferedSquare(x + inset, y + inset, size, cut)}" fill="${fill}" />`);
+        parts.push(
+          `<rect x="${(x + inset).toFixed(2)}" y="${(y + inset).toFixed(2)}" width="${size.toFixed(2)}" height="${size.toFixed(2)}" rx="${(cell * 0.32).toFixed(2)}" fill="${fill}" />`
+        );
       } else {
         const size = cell + 0.6;
         parts.push(
@@ -147,20 +164,25 @@ export function generateQrSvg({
     }
   }
 
+  let defs = '';
   let logoLayer = '';
   if (logoDataUrl) {
     const padX = offset + logoStart * cell;
     const padY = offset + logoStart * cell;
     const padSize = logoSpan * cell;
-    const inset = padSize * 0.1;
+    const padR = padSize * 0.22;
+    const inset = padSize * 0.12;
     const imgSize = padSize - inset * 2;
+    const imgR = imgSize * 0.18;
 
+    defs = `<defs><clipPath id="kong-logo-clip"><rect x="${(padX + inset).toFixed(2)}" y="${(padY + inset).toFixed(2)}" width="${imgSize.toFixed(2)}" height="${imgSize.toFixed(2)}" rx="${imgR.toFixed(2)}" /></clipPath></defs>`;
     logoLayer = `
-  <rect x="${padX.toFixed(2)}" y="${padY.toFixed(2)}" width="${padSize.toFixed(2)}" height="${padSize.toFixed(2)}" fill="${bg}" />
-  <image href="${escapeXml(logoDataUrl)}" x="${(padX + inset).toFixed(2)}" y="${(padY + inset).toFixed(2)}" width="${imgSize.toFixed(2)}" height="${imgSize.toFixed(2)}" preserveAspectRatio="xMidYMid slice" />`;
+  <rect x="${padX.toFixed(2)}" y="${padY.toFixed(2)}" width="${padSize.toFixed(2)}" height="${padSize.toFixed(2)}" rx="${padR.toFixed(2)}" fill="${bg}" />
+  <image href="${escapeXml(logoDataUrl)}" x="${(padX + inset).toFixed(2)}" y="${(padY + inset).toFixed(2)}" width="${imgSize.toFixed(2)}" height="${imgSize.toFixed(2)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#kong-logo-clip)" />`;
   }
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${viewBoxSize} ${viewBoxSize}" width="${viewBoxSize}" height="${viewBoxSize}" role="img" aria-label="QR Code">
+  ${defs}
   <rect width="${viewBoxSize}" height="${viewBoxSize}" fill="${bg}" />
   <g>${parts.join('')}</g>${logoLayer}
 </svg>`;
