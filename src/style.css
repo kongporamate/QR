@@ -1,6 +1,6 @@
 /* ==========================================================================
-   KongPoramate’s QR Code Generator
-   Apple-inspired design system — Light default, Dark toggle
+   QR Code Generator — Apple-inspired design system
+   Light default, Dark toggle — Spacious, comfortable 100%-zoom scale
    ========================================================================== */
 
 :root,
@@ -34,10 +34,10 @@
 
   --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
   --shadow-preview: 0 24px 60px rgba(0, 0, 0, 0.08), 0 4px 16px rgba(0, 0, 0, 0.04);
-  --shadow-qr: 0 18px 40px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-qr: 0 20px 44px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05);
   --shadow-seg: 0 2px 6px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.06);
-  --shadow-thumb: 0 2px 7px rgba(0, 0, 0, 0.2), 0 0 1px rgba(0, 0, 0, 0.12);
-  --shadow-url: 0 8px 30px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-thumb: 0 2px 8px rgba(0, 0, 0, 0.2), 0 0 1px rgba(0, 0, 0, 0.12);
+  --shadow-url: 0 8px 32px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.04);
 
   --toast-bg: rgba(29, 29, 31, 0.92);
   --toast-ink: #f5f5f7;
@@ -73,7 +73,7 @@
 
   --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px rgba(0, 0, 0, 0.35);
   --shadow-preview: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 28px 64px rgba(0, 0, 0, 0.65);
-  --shadow-qr: 0 22px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-qr: 0 24px 52px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
   --shadow-seg: 0 2px 8px rgba(0, 0, 0, 0.45), 0 0.5px 1px rgba(255, 255, 255, 0.06) inset;
   --shadow-thumb: 0 2px 8px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(255, 255, 255, 0.15);
   --shadow-url: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
@@ -91,10 +91,12 @@
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
 
-  --radius-xl: 28px;
-  --radius-lg: 20px;
-  --radius-md: 14px;
-  --radius-sm: 10px;
+  --container-max: 1360px;
+
+  --radius-xl: 32px;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
   --radius-pill: 999px;
 }
 
@@ -118,8 +120,8 @@ body {
   background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font-text);
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 17px;
+  line-height: 1.55;
   transition: background-color 0.42s var(--ease-apple), color 0.36s var(--ease-apple);
 }
 
@@ -178,20 +180,20 @@ a:focus-visible,
 }
 
 .nav-inner {
-  max-width: 1120px;
-  height: 56px;
+  max-width: var(--container-max);
+  height: 70px;
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0 36px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 16px;
+  gap: 20px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   text-decoration: none;
   color: var(--ink);
   justify-self: start;
@@ -199,6 +201,8 @@ a:focus-visible,
 }
 
 .brand-mark {
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
   transition: transform 0.35s var(--ease-apple);
 }
@@ -207,22 +211,12 @@ a:focus-visible,
   transform: scale(1.06);
 }
 
-.brand-title {
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: -0.014em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 .nav-links {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px;
+  padding: 4px;
   border-radius: var(--radius-pill);
   background: var(--bg-control);
   justify-self: center;
@@ -230,9 +224,9 @@ a:focus-visible,
 
 .nav-indicator {
   position: absolute;
-  top: 3px;
+  top: 4px;
   left: 3px;
-  height: calc(100% - 6px);
+  height: calc(100% - 8px);
   border-radius: var(--radius-pill);
   background: var(--bg-seg-thumb);
   box-shadow: var(--shadow-seg);
@@ -248,9 +242,9 @@ a:focus-visible,
   z-index: 1;
   border: 0;
   background: transparent;
-  padding: 6px 20px;
+  padding: 8px 28px;
   border-radius: var(--radius-pill);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
   letter-spacing: -0.008em;
   color: var(--ink-secondary);
@@ -270,27 +264,32 @@ a:focus-visible,
   justify-self: end;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .nav-icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 32px;
-  min-width: 32px;
-  padding: 0 10px;
+  height: 40px;
+  min-width: 40px;
+  padding: 0 14px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--hairline);
   background: transparent;
   color: var(--ink);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.02em;
   transition:
     background-color 0.22s ease,
     border-color 0.22s ease,
     transform 0.2s var(--ease-apple);
+}
+
+.nav-icon-btn svg {
+  width: 19px;
+  height: 19px;
 }
 
 .nav-icon-btn:hover {
@@ -314,9 +313,9 @@ a:focus-visible,
    Panels & Entrance Animations
    ========================================================================== */
 .panel {
-  max-width: 1120px;
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 28px 96px;
+  padding: 0 36px 112px;
 }
 
 .panel.is-entering {
@@ -352,29 +351,19 @@ a:focus-visible,
    ========================================================================== */
 .hero {
   text-align: center;
-  padding: 44px 0 38px;
-  max-width: 720px;
+  padding: 52px 0 46px;
+  max-width: 820px;
   margin: 0 auto;
 }
 
 .hero-compact {
-  padding: 44px 0 34px;
-}
-
-.eyebrow {
-  margin: 0 0 10px;
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--accent);
+  padding: 52px 0 42px;
 }
 
 .hero-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(34px, 4.6vw, 52px);
+  font-size: clamp(40px, 5vw, 62px);
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.036em;
@@ -387,27 +376,27 @@ html[lang='th'] .hero-title {
 }
 
 .hero-sub {
-  margin: 14px auto 0;
-  max-width: 540px;
-  font-size: clamp(16px, 1.9vw, 18px);
+  margin: 16px auto 0;
+  max-width: 660px;
+  font-size: clamp(18px, 2vw, 21px);
   font-weight: 400;
-  line-height: 1.48;
+  line-height: 1.5;
   letter-spacing: -0.012em;
   color: var(--ink-secondary);
 }
 
 /* Hero URL Bar */
 .url-bar {
-  margin: 26px auto 0;
-  max-width: 600px;
+  margin: 32px auto 0;
+  max-width: 740px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  height: 58px;
-  padding: 0 18px 0 20px;
+  gap: 14px;
+  height: 68px;
+  padding: 0 22px 0 26px;
   border-radius: var(--radius-pill);
   background: var(--bg-elevated);
-  border: 1px solid var(--hairline-strong);
+  border: 1.5px solid var(--hairline-strong);
   box-shadow: var(--shadow-url);
   transition:
     border-color 0.25s ease,
@@ -431,6 +420,8 @@ html[lang='th'] .hero-title {
 }
 
 .url-ico {
+  width: 22px;
+  height: 22px;
   flex-shrink: 0;
   color: var(--ink-tertiary);
   transition: color 0.25s ease;
@@ -449,7 +440,7 @@ html[lang='th'] .hero-title {
   min-width: 0;
   border: 0;
   background: transparent;
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 400;
   letter-spacing: -0.01em;
   color: var(--ink);
@@ -468,10 +459,15 @@ html[lang='th'] .hero-title {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   flex-shrink: 0;
   transition: transform 0.3s var(--ease-spring), color 0.25s ease;
+}
+
+.url-status svg {
+  width: 22px;
+  height: 22px;
 }
 
 .url-status.is-valid {
@@ -504,9 +500,9 @@ html[lang='th'] .hero-title {
 }
 
 .url-hint {
-  margin: 12px 0 0;
-  min-height: 20px;
-  font-size: 13px;
+  margin: 14px 0 0;
+  min-height: 24px;
+  font-size: 15px;
   color: var(--red);
   opacity: 0;
   transform: translateY(-4px);
@@ -524,14 +520,14 @@ html[lang='th'] .hero-title {
    ========================================================================== */
 .workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
-  gap: 48px;
+  grid-template-columns: minmax(0, 1.06fr) minmax(430px, 0.94fr);
+  gap: 56px;
   align-items: start;
 }
 
 .workspace-scan {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 36px;
+  gap: 44px;
 }
 
 /* ==========================================================================
@@ -540,13 +536,13 @@ html[lang='th'] .hero-title {
 .options {
   display: flex;
   flex-direction: column;
-  gap: 44px;
+  gap: 52px;
 }
 
 .opt-section {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .opt-head {
@@ -556,7 +552,7 @@ html[lang='th'] .hero-title {
 .opt-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 27px;
   font-weight: 600;
   letter-spacing: -0.024em;
   line-height: 1.25;
@@ -564,8 +560,8 @@ html[lang='th'] .hero-title {
 }
 
 .opt-desc {
-  margin: 4px 0 0;
-  font-size: 14px;
+  margin: 6px 0 0;
+  font-size: 16px;
   color: var(--ink-secondary);
 }
 
@@ -583,17 +579,17 @@ html[lang='th'] .hero-title {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: 18px 22px;
-  min-height: 60px;
+  gap: 24px;
+  padding: 22px 28px;
+  min-height: 74px;
 }
 
 .row + .row::before {
   content: '';
   position: absolute;
   top: 0;
-  left: 22px;
-  right: 22px;
+  left: 28px;
+  right: 28px;
   height: 1px;
   background: var(--hairline);
 }
@@ -601,36 +597,36 @@ html[lang='th'] .hero-title {
 .row-stack {
   flex-direction: column;
   align-items: stretch;
-  gap: 14px;
-  padding: 20px 22px;
+  gap: 16px;
+  padding: 24px 28px;
 }
 
 .row-split {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
 }
 
 .row-label {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  font-size: 14px;
+  gap: 3px;
+  font-size: 16.5px;
   font-weight: 500;
   letter-spacing: -0.008em;
   color: var(--ink);
 }
 
 .row-note {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
   color: var(--ink-secondary);
 }
 
 .row-value {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--ink-secondary);
   font-variant-numeric: tabular-nums;
@@ -639,7 +635,7 @@ html[lang='th'] .hero-title {
 /* Smooth collapsible rows */
 .collapsible {
   overflow: hidden;
-  max-height: 140px;
+  max-height: 180px;
   opacity: 1;
   transition:
     max-height 0.36s var(--ease-apple),
@@ -668,15 +664,15 @@ html[lang='th'] .hero-title {
 .finishes {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
+  gap: 10px;
 }
 
 .finish {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 8px 4px;
+  gap: 10px;
+  padding: 12px 6px;
   border: 0;
   border-radius: var(--radius-md);
   background: transparent;
@@ -693,8 +689,8 @@ html[lang='th'] .hero-title {
 
 .finish-swatch {
   position: relative;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%);
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22), 0 0 0 1px var(--hairline-strong);
@@ -711,12 +707,12 @@ html[lang='th'] .hero-title {
   transform: scale(1.06);
   box-shadow:
     inset 0 1px 2px rgba(0, 0, 0, 0.22),
-    0 0 0 2.5px var(--bg-subtle),
-    0 0 0 4.5px var(--accent);
+    0 0 0 3px var(--bg-subtle),
+    0 0 0 5.5px var(--accent);
 }
 
 .finish-name {
-  font-size: 11.5px;
+  font-size: 13.5px;
   font-weight: 500;
   color: var(--ink-secondary);
   letter-spacing: -0.005em;
@@ -735,8 +731,8 @@ html[lang='th'] .hero-title {
   position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 3px;
-  border-radius: 11px;
+  padding: 4px;
+  border-radius: 13px;
   background: var(--bg-control);
   flex-shrink: 0;
 }
@@ -752,15 +748,15 @@ html[lang='th'] .hero-title {
   display: inline-grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  min-width: 220px;
+  min-width: 280px;
 }
 
 .seg-indicator {
   position: absolute;
-  top: 3px;
+  top: 4px;
   left: 3px;
-  height: calc(100% - 6px);
-  border-radius: 8.5px;
+  height: calc(100% - 8px);
+  border-radius: 10px;
   background: var(--bg-seg-thumb);
   box-shadow: var(--shadow-seg);
   transition:
@@ -775,10 +771,10 @@ html[lang='th'] .hero-title {
   z-index: 1;
   border: 0;
   background: transparent;
-  padding: 6px 14px;
-  min-height: 30px;
-  border-radius: 8.5px;
-  font-size: 13px;
+  padding: 8px 18px;
+  min-height: 38px;
+  border-radius: 10px;
+  font-size: 15px;
   font-weight: 500;
   letter-spacing: -0.008em;
   color: var(--ink-secondary);
@@ -799,14 +795,14 @@ html[lang='th'] .hero-title {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  padding: 6px 0;
+  width: 44px;
+  padding: 8px 0;
 }
 
 .arrow {
   display: inline-block;
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   position: relative;
   transform: rotate(var(--r, 0deg));
 }
@@ -816,8 +812,8 @@ html[lang='th'] .hero-title {
   position: absolute;
   left: 50%;
   top: 2px;
-  width: 1.6px;
-  height: 9px;
+  width: 1.8px;
+  height: 11px;
   background: currentColor;
   transform: translateX(-50%);
   border-radius: 1px;
@@ -828,10 +824,10 @@ html[lang='th'] .hero-title {
   position: absolute;
   left: 50%;
   top: 2px;
-  width: 6px;
-  height: 6px;
-  border-top: 1.6px solid currentColor;
-  border-right: 1.6px solid currentColor;
+  width: 7px;
+  height: 7px;
+  border-top: 1.8px solid currentColor;
+  border-right: 1.8px solid currentColor;
   transform: translateX(-50%) rotate(-45deg);
 }
 
@@ -851,7 +847,7 @@ html[lang='th'] .hero-title {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .color-pick input[type='color'] {
@@ -865,16 +861,16 @@ html[lang='th'] .hero-title {
 
 .hex {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 15px;
   letter-spacing: 0.02em;
   color: var(--ink-secondary);
 }
 
 .swatch {
-  width: 26px;
-  height: 26px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  border: 2px solid var(--bg-elevated);
+  border: 2.5px solid var(--bg-elevated);
   box-shadow: 0 0 0 1px var(--hairline-strong), inset 0 1px 2px rgba(0, 0, 0, 0.14);
   transition: transform 0.25s var(--ease-spring);
 }
@@ -888,7 +884,7 @@ html[lang='th'] .hero-title {
    ========================================================================== */
 .tiles {
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 
 .tiles-5 {
@@ -904,13 +900,13 @@ html[lang='th'] .hero-title {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 14px 8px 12px;
+  gap: 10px;
+  padding: 18px 10px 15px;
   border-radius: var(--radius-md);
   border: 1.5px solid var(--hairline);
   background: var(--bg-elevated);
   color: var(--ink-secondary);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   transition:
     border-color 0.24s ease,
@@ -921,8 +917,8 @@ html[lang='th'] .hero-title {
 }
 
 .tile svg {
-  width: 26px;
-  height: 26px;
+  width: 34px;
+  height: 34px;
   fill: currentColor;
   transition: transform 0.3s var(--ease-spring);
 }
@@ -953,7 +949,7 @@ html[lang='th'] .hero-title {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 4px;
+  height: 6px;
   border-radius: var(--radius-pill);
   background: linear-gradient(
     to right,
@@ -969,8 +965,8 @@ html[lang='th'] .hero-title {
 .slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: #ffffff;
   border: 0.5px solid rgba(0, 0, 0, 0.08);
@@ -988,8 +984,8 @@ html[lang='th'] .hero-title {
 }
 
 .slider::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: #ffffff;
   border: 0.5px solid rgba(0, 0, 0, 0.08);
@@ -1001,30 +997,30 @@ html[lang='th'] .hero-title {
 .logo-ctl {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .logo-chip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 6px 4px 5px;
+  gap: 10px;
+  padding: 5px 8px 5px 6px;
   border-radius: var(--radius-pill);
   background: var(--bg-elevated);
   border: 1px solid var(--hairline);
-  max-width: 190px;
+  max-width: 220px;
 }
 
 .logo-thumb {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   object-fit: cover;
   background: var(--bg-subtle);
 }
 
 .logo-name {
-  font-size: 12.5px;
+  font-size: 14px;
   color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
@@ -1035,8 +1031,8 @@ html[lang='th'] .hero-title {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   border: 0;
   background: var(--bg-control);
@@ -1052,9 +1048,9 @@ html[lang='th'] .hero-title {
 .btn-text {
   border: 0;
   background: transparent;
-  padding: 6px 10px;
+  padding: 8px 14px;
   border-radius: var(--radius-sm);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   color: var(--accent);
   transition: background-color 0.2s ease, opacity 0.2s ease;
@@ -1065,14 +1061,14 @@ html[lang='th'] .hero-title {
 }
 
 .inline-input {
-  width: 200px;
+  width: 240px;
   border: 0;
   background: transparent;
   text-align: right;
-  font-size: 14px;
+  font-size: 16px;
   color: var(--ink);
-  padding: 6px 8px;
-  border-radius: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
   transition: background-color 0.2s ease;
 }
 
@@ -1091,18 +1087,18 @@ html[lang='th'] .hero-title {
    ========================================================================== */
 .preview {
   position: sticky;
-  top: 84px;
+  top: 94px;
 }
 
 .preview-card {
   background: var(--bg-subtle);
   border: 1px solid var(--hairline);
   border-radius: var(--radius-xl);
-  padding: 28px;
+  padding: 34px;
   box-shadow: var(--shadow-preview);
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 28px;
   transition:
     background-color 0.42s var(--ease-apple),
     border-color 0.42s var(--ease-apple),
@@ -1113,20 +1109,20 @@ html[lang='th'] .hero-title {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 28px;
+  padding: 32px;
   border-radius: var(--radius-lg);
   background: var(--bg-elevated);
   border: 1px solid var(--hairline);
-  min-height: 320px;
+  min-height: 400px;
   transition: background-color 0.4s var(--ease-apple), border-color 0.4s var(--ease-apple);
 }
 
 .qr-tile {
   position: relative;
   width: 100%;
-  max-width: 268px;
-  padding: 14px;
-  border-radius: 22px;
+  max-width: 344px;
+  padding: 18px;
+  border-radius: 26px;
   box-shadow: var(--shadow-qr);
   transition:
     background-color 0.35s var(--ease-apple),
@@ -1164,7 +1160,7 @@ html[lang='th'] .hero-title {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 12px;
+  border-radius: 14px;
 }
 
 .qr-empty {
@@ -1173,15 +1169,15 @@ html[lang='th'] .hero-title {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 24px;
+  gap: 14px;
+  padding: 28px;
   text-align: center;
   color: var(--ink-tertiary);
 }
 
 .qr-empty p {
   margin: 0;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   color: var(--ink-secondary);
 }
@@ -1190,13 +1186,13 @@ html[lang='th'] .hero-title {
   text-align: center;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .meta-host {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.016em;
   color: var(--ink);
@@ -1207,7 +1203,7 @@ html[lang='th'] .hero-title {
 
 .meta-spec {
   margin: 0;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--ink-secondary);
   font-variant-numeric: tabular-nums;
 }
@@ -1215,7 +1211,7 @@ html[lang='th'] .hero-title {
 .export {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 /* ==========================================================================
@@ -1226,12 +1222,12 @@ html[lang='th'] .hero-title {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 22px;
+  gap: 10px;
+  height: 52px;
+  padding: 0 26px;
   border-radius: var(--radius-pill);
   border: 0;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 500;
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -1244,10 +1240,15 @@ html[lang='th'] .hero-title {
 }
 
 .btn-large {
-  height: 50px;
+  height: 58px;
   width: 100%;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 500;
+}
+
+.btn-large svg {
+  width: 20px;
+  height: 20px;
 }
 
 .btn-primary {
@@ -1291,7 +1292,7 @@ html[lang='th'] .hero-title {
 .btn-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
 }
 
 .btn-row > .btn-primary,
@@ -1306,14 +1307,14 @@ html[lang='th'] .hero-title {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 24px;
 }
 
 .scan-pane {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 
 .dropzone,
@@ -1352,7 +1353,7 @@ html[lang='th'] .hero-title {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  padding: 16px;
+  padding: 20px;
 }
 
 .camera-box {
@@ -1382,8 +1383,8 @@ html[lang='th'] .hero-title {
 
 .rc {
   position: absolute;
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border-color: #ffffff;
   border-style: solid;
   border-width: 0;
@@ -1400,8 +1401,8 @@ html[lang='th'] .hero-title {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 28px;
+  gap: 10px;
+  padding: 32px;
   text-align: center;
 }
 
@@ -1417,17 +1418,22 @@ html[lang='th'] .hero-title {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
   background: var(--bg-control);
   color: var(--ink-secondary);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+}
+
+.empty-ico svg {
+  width: 30px;
+  height: 30px;
 }
 
 .empty-title {
   margin: 0;
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.014em;
   color: var(--ink);
@@ -1435,14 +1441,14 @@ html[lang='th'] .hero-title {
 
 .empty-sub {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 15.5px;
   color: var(--ink-secondary);
 }
 
 .scan-feedback {
   margin: 0;
-  min-height: 20px;
-  font-size: 13.5px;
+  min-height: 24px;
+  font-size: 15px;
   color: var(--ink-secondary);
   text-align: center;
 }
@@ -1468,17 +1474,17 @@ html[lang='th'] .hero-title {
 
 .result-title {
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.018em;
 }
 
 .pill {
-  padding: 4px 11px;
+  padding: 5px 14px;
   border-radius: var(--radius-pill);
   background: var(--bg-control);
   color: var(--ink-secondary);
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
@@ -1489,8 +1495,8 @@ html[lang='th'] .hero-title {
 }
 
 .result-body {
-  min-height: 200px;
-  padding: 20px;
+  min-height: 250px;
+  padding: 24px;
   border-radius: var(--radius-lg);
   background: var(--bg-elevated);
   border: 1px solid var(--hairline);
@@ -1504,7 +1510,7 @@ html[lang='th'] .hero-title {
 }
 
 .result-text-box {
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.55;
   word-break: break-word;
   color: var(--ink);
@@ -1528,8 +1534,8 @@ html[lang='th'] .hero-title {
 .ios-row {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
-  padding: 10px 0;
+  gap: 18px;
+  padding: 12px 0;
   border-bottom: 1px solid var(--hairline);
 }
 
@@ -1538,12 +1544,12 @@ html[lang='th'] .hero-title {
 }
 
 .ios-key {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--ink-secondary);
 }
 
 .ios-val {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   color: var(--ink);
   text-align: right;
@@ -1553,13 +1559,13 @@ html[lang='th'] .hero-title {
 .history {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-top: 8px;
+  gap: 12px;
+  padding-top: 10px;
   border-top: 1px solid var(--hairline);
 }
 
 .history-title {
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--ink-secondary);
   text-transform: uppercase;
@@ -1569,15 +1575,15 @@ html[lang='th'] .hero-title {
 .history-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .history-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 14px;
+  gap: 14px;
+  padding: 12px 16px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--hairline);
   background: var(--bg-elevated);
@@ -1591,7 +1597,7 @@ html[lang='th'] .hero-title {
 }
 
 .history-item-text {
-  font-size: 13.5px;
+  font-size: 15px;
   color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
@@ -1599,7 +1605,7 @@ html[lang='th'] .hero-title {
 }
 
 .history-item-tag {
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--ink-secondary);
   flex-shrink: 0;
@@ -1610,18 +1616,18 @@ html[lang='th'] .hero-title {
    ========================================================================== */
 .footer {
   border-top: 1px solid var(--hairline);
-  margin-top: 24px;
+  margin-top: 28px;
 }
 
 .footer-inner {
-  max-width: 1120px;
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: 24px 28px 40px;
+  padding: 28px 36px 48px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  font-size: 12.5px;
+  font-size: 14px;
   color: var(--ink-tertiary);
 }
 
@@ -1632,13 +1638,13 @@ html[lang='th'] .hero-title {
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 28px;
+  bottom: 32px;
   z-index: 60;
-  padding: 11px 20px;
+  padding: 13px 24px;
   border-radius: var(--radius-pill);
   background: var(--toast-bg);
   color: var(--toast-ink);
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 500;
   letter-spacing: -0.008em;
   backdrop-filter: blur(16px);
@@ -1660,11 +1666,11 @@ html[lang='th'] .hero-title {
 /* ==========================================================================
    Responsive
    ========================================================================== */
-@media (max-width: 920px) {
+@media (max-width: 1020px) {
   .workspace,
   .workspace-scan {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 36px;
   }
 
   .preview {
@@ -1673,21 +1679,21 @@ html[lang='th'] .hero-title {
   }
 
   .preview-stage {
-    min-height: 260px;
-    padding: 22px;
+    min-height: 300px;
+    padding: 24px;
   }
 
   .qr-tile {
-    max-width: 236px;
+    max-width: 280px;
   }
 }
 
 @media (max-width: 640px) {
   .nav-inner {
     height: auto;
-    padding: 12px 18px;
+    padding: 14px 20px;
     grid-template-columns: 1fr auto;
-    row-gap: 10px;
+    row-gap: 12px;
   }
 
   .nav-links {
@@ -1698,16 +1704,22 @@ html[lang='th'] .hero-title {
     grid-template-columns: 1fr 1fr;
   }
 
-  .brand-title {
-    font-size: 13px;
-  }
-
   .panel {
-    padding: 0 18px 64px;
+    padding: 0 20px 72px;
   }
 
   .hero {
     padding: 40px 0 36px;
+  }
+
+  .row,
+  .row-stack {
+    padding: 18px 20px;
+  }
+
+  .row + .row::before {
+    left: 20px;
+    right: 20px;
   }
 
   .finishes {
@@ -1719,13 +1731,13 @@ html[lang='th'] .hero-title {
   }
 
   .inline-input {
-    width: 150px;
+    width: 165px;
   }
 
   .footer-inner {
     flex-direction: column;
     align-items: flex-start;
-    padding: 20px 18px 32px;
+    padding: 22px 20px 36px;
   }
 }
 
