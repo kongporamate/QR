@@ -173,10 +173,10 @@ const state = {
   lang: 'en',
   theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
   activeTab: 'create',
-  urlInput: 'https://kong-qr.vercel.app',
+  urlInput: 'https://qr.kongporamate.blog',
   urlValid: true,
-  normalizedUrl: 'https://kong-qr.vercel.app/',
-  hostname: 'kong-qr.vercel.app',
+  normalizedUrl: 'https://qr.kongporamate.blog/',
+  hostname: 'qr.kongporamate.blog',
 
   finish: 'porcelain',
   fillMode: 'solid',
@@ -185,7 +185,7 @@ const state = {
   gradientAngle: 45,
   bgColor: FINISHES.porcelain.bg,
   dotStyle: 'square',
-  eyeStyle: 'rounded',
+  eyeStyle: 'square',
   eyeColor: FINISHES.porcelain.eyeColor,
   customEyeColor: false,
 
@@ -414,10 +414,10 @@ function initScrollAndReveals() {
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0, rootMargin: '200px 0px 200px 0px' }
     );
     revealEls.forEach((el, idx) => {
-      el.style.transitionDelay = `${Math.min(idx * 55, 220)}ms`;
+      el.style.transitionDelay = `${Math.min(idx * 40, 140)}ms`;
       io.observe(el);
     });
   } else {

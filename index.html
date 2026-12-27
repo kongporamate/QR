@@ -35,15 +35,7 @@
     <!-- Global navigation -->
     <header class="nav" id="global-nav">
       <div class="nav-inner">
-        <a class="brand" href="#" aria-label="QR Code Generator">
-          <svg class="brand-mark" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <rect x="1.25" y="1.25" width="5.5" height="5.5" rx="1.5" stroke="currentColor" stroke-width="1.5" />
-            <rect x="11.25" y="1.25" width="5.5" height="5.5" rx="1.5" stroke="currentColor" stroke-width="1.5" />
-            <rect x="1.25" y="11.25" width="5.5" height="5.5" rx="1.5" stroke="currentColor" stroke-width="1.5" />
-            <rect x="11" y="11" width="2.6" height="2.6" rx=".7" fill="currentColor" />
-            <rect x="14.4" y="14.4" width="2.6" height="2.6" rx=".7" fill="currentColor" />
-          </svg>
-        </a>
+        <div class="nav-spacer" aria-hidden="true"></div>
 
         <nav class="nav-links" role="tablist" aria-label="Mode">
           <button id="tab-create" class="nav-link is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-create" data-i18n="navCreate">Generate</button>
@@ -69,7 +61,7 @@
       <!-- ================= CREATE ================= -->
       <section id="panel-create" class="panel is-shown" role="tabpanel" aria-labelledby="tab-create">
         <div class="hero">
-          <h1 class="hero-title reveal" data-i18n="heroTitle">QR Code Generator</h1>
+          <h1 class="eyebrow reveal" data-i18n="heroTitle">QR Code Generator</h1>
           <p class="hero-sub reveal" data-i18n="heroSub">Enter a website URL to generate, customize, and export a high-resolution PNG QR code.</p>
 
           <div class="url-bar reveal" id="url-bar">
@@ -83,7 +75,7 @@
               class="url-input"
               type="url"
               inputmode="url"
-              value="https://kong-qr.vercel.app"
+              value="https://qr.kongporamate.blog"
               placeholder="https://example.com"
               autocomplete="off"
               spellcheck="false"
@@ -229,11 +221,11 @@
                 <div class="row row-stack">
                   <span class="row-label" data-i18n="lblEyes">Corner markers</span>
                   <div class="tiles tiles-3" role="group" aria-label="Corner style">
-                    <button id="eye-square" class="tile" type="button" data-eye-style="square" aria-pressed="false">
+                    <button id="eye-square" class="tile is-active" type="button" data-eye-style="square" aria-pressed="true">
                       <svg viewBox="0 0 30 30" aria-hidden="true"><path fill-rule="evenodd" d="M4 4h22v22H4zM7.5 7.5v15h15v-15z" /><rect x="10.5" y="10.5" width="9" height="9" /></svg>
                       <span data-i18n="stSquare">Square</span>
                     </button>
-                    <button id="eye-rounded" class="tile is-active" type="button" data-eye-style="rounded" aria-pressed="true">
+                    <button id="eye-rounded" class="tile" type="button" data-eye-style="rounded" aria-pressed="false">
                       <svg viewBox="0 0 30 30" aria-hidden="true"><path fill-rule="evenodd" d="M10 4h10a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6zm0 3.5A2.5 2.5 0 0 0 7.5 10v10a2.5 2.5 0 0 0 2.5 2.5h10a2.5 2.5 0 0 0 2.5-2.5V10A2.5 2.5 0 0 0 20 7.5z" /><rect x="10.5" y="10.5" width="9" height="9" rx="2.4" /></svg>
                       <span data-i18n="stRounded">Rounded</span>
                     </button>
@@ -320,7 +312,7 @@
               </div>
 
               <div class="preview-meta">
-                <p id="preview-domain-tag" class="meta-host">kong-qr.vercel.app</p>
+                <p id="preview-domain-tag" class="meta-host">qr.kongporamate.blog</p>
                 <p id="preview-ec-tag" class="meta-spec">1024 × 1024 px · PNG</p>
               </div>
 
@@ -344,7 +336,7 @@
       <!-- ================= SCAN ================= -->
       <section id="panel-scan" class="panel" role="tabpanel" aria-labelledby="tab-scan" hidden>
         <div class="hero hero-compact">
-          <h2 class="hero-title" data-i18n="scanTitle">QR Code Scanner</h2>
+          <h2 class="eyebrow" data-i18n="scanTitle">QR Code Scanner</h2>
           <p class="hero-sub" data-i18n="scanSub">Upload an image file, paste from clipboard, or scan directly using your camera.</p>
         </div>
 
