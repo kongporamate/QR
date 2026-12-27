@@ -16,158 +16,156 @@ import {
 // ========================
 const COPY = {
   en: {
-    navCreate: 'Create',
+    navCreate: 'Generate',
     navScan: 'Scan',
-    heroEyebrow: 'QR Code Generator',
-    heroTitle: 'Any link. Beautifully scannable.',
-    heroSub: 'Paste a URL, shape every detail, and export a crisp PNG in seconds.',
+    heroTitle: 'QR Code Generator',
+    heroSub: 'Enter a website URL to generate, customize, and export a high-resolution PNG QR code.',
     lblUrl: 'Website URL',
-    urlInvalidHint: 'Enter a full link that starts with https:// or http://',
-    invalidQrTitle: 'Waiting for a valid link',
+    urlInvalidHint: 'Please enter a valid URL beginning with https:// or http://',
+    invalidQrTitle: 'Enter a valid URL to generate a QR code',
 
-    secAppearance: 'Appearance',
-    secAppearanceDesc: 'Start with a finish, then make it yours.',
-    lblFinish: 'Finish',
+    secAppearance: 'Color & Style',
+    secAppearanceDesc: 'Select a preset palette or specify custom foreground and background colors.',
+    lblFinish: 'Color preset',
     finGraphite: 'Graphite',
     finMidnight: 'Midnight',
     finTitanium: 'Titanium',
     finBlue: 'Blue',
     finAurora: 'Aurora',
     finSunset: 'Sunset',
-    lblColorMode: 'Fill',
+    lblColorMode: 'Fill type',
     fillSolid: 'Solid',
     fillGradient: 'Gradient',
-    lblAngle: 'Direction',
-    lblFg: 'Code color',
-    lblFg2: 'Gradient end',
-    lblEyeColor: 'Corner color',
-    lblBg: 'Background',
+    lblAngle: 'Gradient direction',
+    lblFg: 'Foreground color',
+    lblFg2: 'Secondary color',
+    lblEyeColor: 'Corner marker color',
+    lblBg: 'Background color',
 
-    secShape: 'Shape',
-    secShapeDesc: 'Choose how every module and corner is drawn.',
-    lblPattern: 'Modules',
-    lblEyes: 'Corners',
+    secShape: 'Pattern & Corners',
+    secShapeDesc: 'Configure module geometry and finder corner markers.',
+    lblPattern: 'Module pattern',
+    lblEyes: 'Corner markers',
     stSquare: 'Square',
     stRounded: 'Rounded',
     stDots: 'Dots',
-    stClassy: 'Classy',
-    stFluid: 'Fluid',
+    stClassy: 'Classic',
+    stFluid: 'Connected',
     stCircle: 'Circle',
 
-    secDetails: 'Details',
-    secDetailsDesc: 'Add your brand and fine-tune for print.',
+    secDetails: 'Branding & Print Settings',
+    secDetailsDesc: 'Embed a logo, add a label, and configure parameters for print or digital distribution.',
     lblLogo: 'Center logo',
-    btnAddLogo: 'Add logo',
-    btnChangeLogo: 'Change',
+    btnAddLogo: 'Upload logo',
+    btnChangeLogo: 'Replace',
     lblLogoSize: 'Logo size',
-    lblCaption: 'Caption',
-    lblMargin: 'Quiet zone',
+    lblCaption: 'Bottom label',
+    captionPlaceholder: 'Optional label',
+    lblMargin: 'Quiet zone (margin)',
     lblEc: 'Error correction',
-    ecNote: 'Higher survives damage',
+    ecNote: 'Higher levels improve scan reliability with logos or wear.',
     btnPng: 'Download PNG',
 
-    scanEyebrow: 'QR Code Scanner',
-    scanTitle: 'Point. Read. Done.',
-    scanSub: 'Drop an image, paste a screenshot, or use your camera.',
-    scanUpload: 'Image',
+    scanTitle: 'QR Code Scanner',
+    scanSub: 'Upload an image file, paste from clipboard, or scan directly using your camera.',
+    scanUpload: 'Image File',
     scanCamera: 'Camera',
-    dropTitle: 'Drop an image here',
-    dropSub: 'or click to browse · ⌘V / Ctrl+V to paste',
-    btnChooseImage: 'Choose Image',
+    dropTitle: 'Select or drag an image file here',
+    dropSub: 'Supports PNG, JPG, WebP · Paste with ⌘V / Ctrl+V',
+    btnChooseImage: 'Select Image',
     btnClear: 'Clear',
-    camReady: 'Camera is off',
-    camSub: 'Hold a QR code inside the frame',
+    camReady: 'Camera Inactive',
+    camSub: 'Position the QR code within the scanning frame.',
     btnStartCam: 'Start Camera',
     btnStopCam: 'Stop Camera',
-    btnFlipCam: 'Flip',
-    lblDecoded: 'Result',
-    resEmptyTitle: 'Nothing scanned yet',
-    resEmptySub: 'Decoded content appears here.',
+    btnFlipCam: 'Switch Camera',
+    lblDecoded: 'Decoded Data',
+    resEmptyTitle: 'No data decoded',
+    resEmptySub: 'Scanned URLs or text will be displayed here.',
     btnCopy: 'Copy',
     btnOpen: 'Open',
-    btnOpenLink: 'Open Link',
+    btnOpenLink: 'Open URL',
     btnCall: 'Call',
-    btnCompose: 'Compose',
-    lblRecent: 'Recent',
-    statusReady: 'Ready',
-    footerNote: 'Everything runs in your browser. Nothing is uploaded.',
+    btnCompose: 'Send Email',
+    lblRecent: 'Recent Scans',
+    statusReady: 'Standby',
+    footerNote: 'All processing is performed locally in your browser. No data is transmitted to external servers.',
   },
   th: {
     navCreate: 'สร้าง',
     navScan: 'สแกน',
-    heroEyebrow: 'สร้าง QR Code',
-    heroTitle: 'ทุกลิงก์ สวยงาม และสแกนง่าย',
-    heroSub: 'วาง URL ปรับแต่งทุกรายละเอียด แล้วดาวน์โหลดเป็น PNG คมชัดในไม่กี่วินาที',
-    lblUrl: 'ลิงก์เว็บไซต์ (URL)',
-    urlInvalidHint: 'กรุณากรอกลิงก์ที่ขึ้นต้นด้วย https:// หรือ http://',
-    invalidQrTitle: 'รอกรอกลิงก์ที่ถูกต้อง',
+    heroTitle: 'ระบบสร้าง QR Code',
+    heroSub: 'ระบุ URL เว็บไซต์เพื่อสร้าง ปรับแต่ง และส่งออกไฟล์ QR Code ความละเอียดสูงในรูปแบบ PNG',
+    lblUrl: 'URL เว็บไซต์',
+    urlInvalidHint: 'กรุณาระบุ URL ที่ถูกต้องโดยขึ้นต้นด้วย https:// หรือ http://',
+    invalidQrTitle: 'กรุณาระบุ URL ที่ถูกต้องเพื่อสร้าง QR Code',
 
-    secAppearance: 'สีและพื้นผิว',
-    secAppearanceDesc: 'เลือกโทนสีสำเร็จรูป หรือปรับแต่งสีเองได้ทุกจุด',
-    lblFinish: 'โทนสี',
+    secAppearance: 'สีและโทนสี',
+    secAppearanceDesc: 'เลือกชุดสีมาตรฐานหรือกำหนดสีโค้ดและพื้นหลังตามต้องการ',
+    lblFinish: 'ชุดสีมาตรฐาน',
     finGraphite: 'กราไฟต์',
     finMidnight: 'มิดไนต์',
     finTitanium: 'ไทเทเนียม',
     finBlue: 'น้ำเงิน',
     finAurora: 'ออโรรา',
     finSunset: 'ซันเซ็ต',
-    lblColorMode: 'รูปแบบสี',
+    lblColorMode: 'รูปแบบการลงสี',
     fillSolid: 'สีเดียว',
-    fillGradient: 'ไล่เฉด',
-    lblAngle: 'ทิศทางไล่เฉด',
-    lblFg: 'สีโค้ด',
-    lblFg2: 'สีปลายไล่เฉด',
-    lblEyeColor: 'สีมุม QR',
+    fillGradient: 'ไล่ระดับสี',
+    lblAngle: 'ทิศทางการไล่ระดับสี',
+    lblFg: 'สีโค้ดหลัก',
+    lblFg2: 'สีไล่ระดับปลายทาง',
+    lblEyeColor: 'สีกรอบมุม',
     lblBg: 'สีพื้นหลัง',
 
-    secShape: 'รูปทรง',
-    secShapeDesc: 'เลือกลวดลายของจุดและมุม QR Code',
-    lblPattern: 'รูปแบบจุด',
-    lblEyes: 'รูปแบบมุม',
-    stSquare: 'เหลี่ยม',
-    stRounded: 'มน',
-    stDots: 'กลม',
+    secShape: 'รูปแบบจุดและมุม',
+    secShapeDesc: 'กำหนดลักษณะของจุดข้อมูลและกรอบมุมสำหรับอ่านโค้ด',
+    lblPattern: 'ลักษณะจุดข้อมูล',
+    lblEyes: 'ลักษณะกรอบมุม',
+    stSquare: 'สี่เหลี่ยม',
+    stRounded: 'ขอบมน',
+    stDots: 'วงกลม',
     stClassy: 'คลาสสิก',
     stFluid: 'เชื่อมต่อ',
     stCircle: 'วงกลม',
 
-    secDetails: 'รายละเอียดเพิ่มเติม',
-    secDetailsDesc: 'เพิ่มโลโก้ ข้อความ และตั้งค่าความคมชัดสำหรับพิมพ์',
+    secDetails: 'ตราสัญลักษณ์และการตั้งค่าส่งออก',
+    secDetailsDesc: 'เพิ่มโลโก้ ข้อความกำกับ และปรับค่าความเหมาะสมสำหรับงานพิมพ์และสื่อดิจิทัล',
     lblLogo: 'โลโก้ตรงกลาง',
-    btnAddLogo: 'เพิ่มโลโก้',
-    btnChangeLogo: 'เปลี่ยน',
+    btnAddLogo: 'อัปโหลดโลโก้',
+    btnChangeLogo: 'เปลี่ยนไฟล์',
     lblLogoSize: 'ขนาดโลโก้',
-    lblCaption: 'ข้อความด้านล่าง',
-    lblMargin: 'ระยะขอบ',
-    lblEc: 'ระดับแก้ไขข้อผิดพลาด',
-    ecNote: 'ค่ายิ่งสูงยิ่งทนทานต่อรอยขีดข่วน',
-    btnPng: 'ดาวน์โหลด PNG',
+    lblCaption: 'ข้อความกำกับด้านล่าง',
+    captionPlaceholder: 'ระบุข้อความ (ไม่บังคับ)',
+    lblMargin: 'ระยะขอบปลอดภัย (Quiet Zone)',
+    lblEc: 'ระดับการแก้ไขข้อผิดพลาด',
+    ecNote: 'ระดับที่สูงขึ้นช่วยให้อ่านโค้ดได้แม่นยำเมื่อมีโลโก้หรือรอยเสียหาย',
+    btnPng: 'ดาวน์โหลดไฟล์ PNG',
 
-    scanEyebrow: 'สแกน QR Code',
-    scanTitle: 'เล็ง อ่าน จบในทันที',
-    scanSub: 'วางรูปภาพ กดวางจากคลิปบอร์ด หรือเปิดกล้องเพื่อสแกนสด',
-    scanUpload: 'รูปภาพ',
+    scanTitle: 'ระบบสแกน QR Code',
+    scanSub: 'อัปโหลดไฟล์ภาพ วางภาพจากคลิปบอร์ด หรือสแกนโดยตรงผ่านกล้องอุปกรณ์',
+    scanUpload: 'ไฟล์ภาพ',
     scanCamera: 'กล้อง',
-    dropTitle: 'ลากรูปมาวางที่นี่',
-    dropSub: 'หรือคลิกเพื่อเลือกไฟล์ · ⌘V / Ctrl+V เพื่อวาง',
-    btnChooseImage: 'เลือกรูปภาพ',
-    btnClear: 'ล้าง',
-    camReady: 'กล้องปิดอยู่',
-    camSub: 'จัดตำแหน่ง QR Code ให้อยู่ภายในกรอบ',
+    dropTitle: 'เลือกไฟล์ภาพหรือลากมาวางในพื้นที่นี้',
+    dropSub: 'รองรับไฟล์ PNG, JPG, WebP · วางภาพด้วย ⌘V / Ctrl+V',
+    btnChooseImage: 'เลือกไฟล์ภาพ',
+    btnClear: 'ล้างข้อมูล',
+    camReady: 'กล้องยังไม่เปิดใช้งาน',
+    camSub: 'จัดตำแหน่ง QR Code ให้อยู่ภายในกรอบสแกน',
     btnStartCam: 'เปิดกล้อง',
     btnStopCam: 'ปิดกล้อง',
     btnFlipCam: 'สลับกล้อง',
-    lblDecoded: 'ผลลัพธ์',
-    resEmptyTitle: 'ยังไม่มีข้อมูลที่สแกน',
-    resEmptySub: 'ข้อมูลที่อ่านได้จะแสดงที่นี่',
+    lblDecoded: 'ข้อมูลที่ถอดรหัสได้',
+    resEmptyTitle: 'ยังไม่มีข้อมูลจากการสแกน',
+    resEmptySub: 'ลิงก์หรือข้อความที่อ่านได้จะแสดงในส่วนนี้',
     btnCopy: 'คัดลอก',
     btnOpen: 'เปิด',
     btnOpenLink: 'เปิดลิงก์',
     btnCall: 'โทรออก',
     btnCompose: 'ส่งอีเมล',
-    lblRecent: 'ล่าสุด',
-    statusReady: 'พร้อม',
-    footerNote: 'ทำงานบนเบราว์เซอร์ของคุณทั้งหมด ไม่มีการอัปโหลดข้อมูล',
+    lblRecent: 'ประวัติการสแกนล่าสุด',
+    statusReady: 'พร้อมใช้งาน',
+    footerNote: 'การประมวลผลทั้งหมดดำเนินการภายในเบราว์เซอร์ของคุณ ไม่มีการส่งข้อมูลไปยังเซิร์ฟเวอร์ภายนอก',
   },
 };
 
@@ -440,6 +438,7 @@ function applyLanguage(lang) {
       el.textContent = COPY[lang][key];
     }
   });
+  dom.captionInput.placeholder = t('captionPlaceholder');
   dom.btnAddLogo.textContent = state.logoDataUrl ? t('btnChangeLogo') : t('btnAddLogo');
   dom.btnToggleCamera.textContent = state.cameraActive ? t('btnStopCam') : t('btnStartCam');
   if (!state.currentScanResult) {
@@ -562,7 +561,11 @@ function renderQr() {
     syncEcButtons(ecLevel);
   } catch (err) {
     console.error('QR generation failed:', err);
-    showToast(state.lang === 'th' ? 'URL ยาวเกินไปสำหรับ QR Code' : 'URL is too long for a QR code');
+    showToast(
+      state.lang === 'th'
+        ? 'URL มีความยาวเกินกว่าความจุของ QR Code'
+        : 'URL exceeds QR code capacity'
+    );
   }
 }
 
@@ -612,7 +615,11 @@ function clearFinishHighlight() {
 
 function handleLogoUpload(file) {
   if (!file || !file.type.startsWith('image/')) {
-    showToast(state.lang === 'th' ? 'กรุณาเลือกไฟล์รูปภาพ' : 'Select a valid image file');
+    showToast(
+      state.lang === 'th'
+        ? 'กรุณาเลือกไฟล์รูปภาพที่ถูกต้อง'
+        : 'Please select a valid image file'
+    );
     return;
   }
   const reader = new FileReader();
@@ -625,7 +632,7 @@ function handleLogoUpload(file) {
     dom.rowLogoSize.classList.remove('is-collapsed');
     dom.btnAddLogo.textContent = t('btnChangeLogo');
     renderQr();
-    showToast(state.lang === 'th' ? 'เพิ่มโลโก้แล้ว' : 'Logo added');
+    showToast(state.lang === 'th' ? 'อัปโหลดโลโก้เรียบร้อยแล้ว' : 'Logo uploaded');
   };
   reader.readAsDataURL(file);
 }
@@ -885,8 +892,11 @@ function scanCameraLoop() {
       if (decoded.data !== state.lastDecodedRaw || now - state.lastCameraDecodeAt > 2500) {
         state.lastDecodedRaw = decoded.data;
         state.lastCameraDecodeAt = now;
-        handleDecodedValue(decoded.data, state.lang === 'th' ? 'สแกนจากกล้องสำเร็จ' : 'Decoded from camera');
-        showToast(state.lang === 'th' ? 'สแกนสำเร็จ' : 'QR decoded');
+        handleDecodedValue(
+          decoded.data,
+          state.lang === 'th' ? 'ถอดรหัสจากกล้องสำเร็จ' : 'Decoded via camera'
+        );
+        showToast(state.lang === 'th' ? 'ถอดรหัส QR Code สำเร็จ' : 'QR code decoded');
       }
     }
   }
@@ -896,10 +906,15 @@ function scanCameraLoop() {
 
 async function handleScanImageFile(file) {
   if (!file || !file.type.startsWith('image/')) {
-    setScanFeedback('Select a valid image file', 'is-error');
+    setScanFeedback(
+      state.lang === 'th'
+        ? 'กรุณาเลือกไฟล์รูปภาพที่ถูกต้อง'
+        : 'Please select a valid image file',
+      'is-error'
+    );
     return;
   }
-  setScanFeedback(state.lang === 'th' ? 'กำลังอ่าน...' : 'Decoding...');
+  setScanFeedback(state.lang === 'th' ? 'กำลังถอดรหัส...' : 'Decoding...');
   try {
     const { result, canvas } = await decodeQrFromImageFile(file);
     const preview = dom.uploadPreviewCanvas;
@@ -916,18 +931,18 @@ async function handleScanImageFile(file) {
     if (result && result.data) {
       handleDecodedValue(
         result.data,
-        state.lang === 'th' ? 'อ่าน QR Code สำเร็จ' : 'Decoded from image'
+        state.lang === 'th' ? 'ถอดรหัสจากไฟล์ภาพสำเร็จ' : 'Decoded from image file'
       );
-      showToast(state.lang === 'th' ? 'สแกนสำเร็จ' : 'QR decoded');
+      showToast(state.lang === 'th' ? 'ถอดรหัส QR Code สำเร็จ' : 'QR code decoded');
     } else {
       setScanFeedback(
-        state.lang === 'th' ? 'ไม่พบ QR Code ในรูปนี้' : 'No QR code found in image',
+        state.lang === 'th' ? 'ไม่พบ QR Code ในไฟล์ภาพนี้' : 'No QR code detected in this image',
         'is-error'
       );
     }
   } catch (err) {
     console.error('Image decode error:', err);
-    setScanFeedback(err.message || 'Could not decode image', 'is-error');
+    setScanFeedback(err.message || 'Unable to decode image file', 'is-error');
   }
 }
 
@@ -1077,10 +1092,14 @@ dom.btnDownloadPng.addEventListener('click', async () => {
     const safeHost = (state.hostname || 'kong-qr').replace(/[^a-z0-9.-]/gi, '-');
     const filename = `qr-${safeHost}-${state.pngSize}px.png`;
     await downloadPngFile(state.currentSvg, filename, state.pngSize, state.currentAspectRatio);
-    showToast(state.lang === 'th' ? `บันทึก ${filename} แล้ว` : `Saved ${filename}`);
+    showToast(
+      state.lang === 'th'
+        ? `ดาวน์โหลดไฟล์ ${filename} เรียบร้อยแล้ว`
+        : `Downloaded ${filename}`
+    );
   } catch (err) {
     console.error('PNG export failed:', err);
-    showToast('PNG export failed');
+    showToast(state.lang === 'th' ? 'ไม่สามารถส่งออกไฟล์ PNG ได้' : 'PNG export failed');
   }
 });
 
@@ -1164,9 +1183,9 @@ dom.btnCopyResult.addEventListener('click', async () => {
 
   try {
     await navigator.clipboard.writeText(copyText);
-    showToast(state.lang === 'th' ? 'คัดลอกแล้ว' : 'Copied');
+    showToast(state.lang === 'th' ? 'คัดลอกข้อมูลเรียบร้อยแล้ว' : 'Copied to clipboard');
   } catch {
-    showToast('Copy failed');
+    showToast(state.lang === 'th' ? 'ไม่สามารถคัดลอกข้อมูลได้' : 'Unable to copy to clipboard');
   }
 });
 
